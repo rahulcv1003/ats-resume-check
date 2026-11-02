@@ -57,6 +57,8 @@ for (const route of ["", "pricing/", "blog/"]) {
   assert(!/wizard.of.oz|interactive demo|sample report/i.test(html));
   assert(html.includes('name="description"'));
   assert(html.includes(`content="${BRAND.name}"`));
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  if (route === "") assert.equal(schema.name, BRAND.name);
   assert(!/resume\s*studio/i.test(html));
 }
 const blog = await fs.readFile(

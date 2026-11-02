@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { home, pricing, blog, PAGE_META } from "../dist/marketing.js";
 import { esc } from "../dist/ui.js";
+import { BRAND } from "../dist/brand.js";
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 const origin = process.env.SITE_URL?.replace(/\/$/, "");
 if (origin && !/^https:\/\/[^/]+$/.test(origin))
@@ -27,7 +28,7 @@ for (const [key, url, render] of pages) {
         : key === "blog"
           ? "CollectionPage"
           : "WebPage",
-    name: meta.title,
+    name: key === "home" ? BRAND.name : meta.title,
     description: meta.description,
     inLanguage: "en-IN",
     ...(origin ? { url: origin + url } : {}),
