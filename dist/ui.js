@@ -1,3 +1,5 @@
+import { BRAND } from "./brand.js";
+
 export const esc = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -28,7 +30,7 @@ const paths = {
 export const icon = (name, cls = "") =>
   `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || paths.file}"/></svg>`;
 export const logo = () =>
-  `<a class="brand" href="/" aria-label="Resume Studio home"><img src="/assets/mark.svg" width="34" height="34" alt=""/><span>resume<span class="brand-light">studio</span><span class="brand-dot">.</span></span></a>`;
+  `<a class="brand" href="/" aria-label="${BRAND.name} home"><img src="/assets/mark.svg" width="34" height="34" alt=""/><span class="brand-name"><span class="brand-prefix">ATS</span><span class="brand-light">Resume Check</span></span></a>`;
 export const ring = (score, size = "large") =>
   `<div class="score-ring ${size}" style="--score:${score}" aria-label="${score} out of 100"><div><strong>${score}</strong><span>out of 100</span></div></div>`;
 export const pill = (text, type = "") =>

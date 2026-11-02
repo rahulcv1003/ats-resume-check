@@ -1,24 +1,24 @@
-# Resume Studio
+# ATS Resume Check
 
 A local resume review workspace for Indian tech professionals making their next career move.
 
 Compare a resume with a job description, review the keywords and basic writing checks, make your edits, and see the difference. Files are read on your device. No ChatGPT sign-in, AI service, database, or API key is required.
 
-![Resume Studio homepage](docs/assets/homepage.png)
+![ATS Resume Check homepage](docs/assets/homepage.png)
 
 ## Run locally
 
 Use Node.js 24, then:
 
 ```sh
-git clone https://github.com/rahulcv1003/resume-studio.git
-cd resume-studio
+git clone https://github.com/rahulcv1003/ats-resume-check.git
+cd ats-resume-check
 npm ci
 npm run check
 npm start
 ```
 
-Open **http://127.0.0.1:4173**. On Windows, you can also double-click **Start Resume Studio.cmd**. If your computer restricts PowerShell scripts, use `npm start`; no security setting changes are needed.
+Open **http://127.0.0.1:4173**. On Windows, you can also double-click **Start ATS Resume Check.cmd**. If your computer restricts PowerShell scripts, use `npm start`; no security setting changes are needed.
 
 The checked-in `dist/` folder includes the site and browser file readers. Running that version only needs Node.js and `npm start`. Installing dependencies is needed for development checks, fixture generation, and reader updates.
 

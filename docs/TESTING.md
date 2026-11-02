@@ -10,6 +10,8 @@ git diff --check
 
 The check command renders the public pages, verifies application syntax, and runs `scripts/check.mjs`. It covers keyword boundaries, input-dependent scores, missing keywords, unsupported job descriptions, empty inputs, edit rescoring, escaping, and public HTML metadata.
 
+Brand checks cover public-page identity and old-name removal. Storage checks verify that an existing workspace survives the name change, that current empty storage does not resurrect historical reviews, and that clearing the workspace removes all relevant keys.
+
 These are focused behaviour checks, not a complete browser automation suite. The GitHub workflow runs the same checks on Node.js 24 using the official [checkout](https://github.com/actions/checkout) and [setup-node](https://github.com/actions/setup-node) actions, pinned to verified v6 commit IDs.
 
 ## Synthetic file fixtures

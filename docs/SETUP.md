@@ -9,8 +9,8 @@
 ## Start from GitHub
 
 ```sh
-git clone https://github.com/rahulcv1003/resume-studio.git
-cd resume-studio
+git clone https://github.com/rahulcv1003/ats-resume-check.git
+cd ats-resume-check
 npm ci
 npm run check
 npm start
@@ -22,7 +22,7 @@ The checked-in `dist/` folder includes the application and file readers. If you 
 
 ## Windows launcher
 
-Double-click `Start Resume Studio.cmd`. It starts the local server in the background if necessary and opens the browser. If your PowerShell policy blocks local scripts, use `npm start` in a terminal instead. Do not change security settings to run the launcher.
+Double-click `Start ATS Resume Check.cmd`. It starts the local server in the background if necessary and opens the browser. If your PowerShell policy blocks local scripts, use `npm start` in a terminal instead. Do not change security settings to run the launcher.
 
 When started with `npm start`, press Ctrl+C in that terminal to stop. Closing the browser does not stop a background server started by the launcher.
 

@@ -1,8 +1,9 @@
 import { reviewAnalysis } from "./analysis.js";
-const KEY = "resume-studio-reviews-v2";
+import { migrateReviews, clearLegacyReviews } from "./storage-migrations.js";
+const KEY = "ats-resume-check-reviews-v2";
 export function readReports() {
   try {
-    const rows = JSON.parse(localStorage.getItem(KEY) || "[]");
+    const rows = JSON.parse(migrateReviews(localStorage, KEY));
     return Array.isArray(rows)
       ? rows.filter(
           (r) =>
@@ -31,7 +32,7 @@ export function saveReport(report) {
 export function clearReports() {
   try {
     localStorage.removeItem(KEY);
-    localStorage.removeItem("resume-studio-v1");
+    clearLegacyReviews(localStorage);
     return true;
   } catch {
     return false;

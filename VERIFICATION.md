@@ -1,5 +1,16 @@
 # Verification — November 2, 2026
 
+## ATS Resume Check rename
+
+- New wordmark, document-check logo, app titles, footer, article artwork, report exports, package name, launcher, clone URLs, and rendered SEO/social metadata use the new name.
+- The local folder and GitHub repository are named `ats-resume-check`; repository visibility remains private.
+- The workspace migration test verifies preservation of existing reviews and prevents old reviews from reappearing over an intentionally empty current workspace.
+- Existing saved reviews remained visible in the browser after the rename.
+- Desktop branding was inspected, and the mobile homepage had no horizontal overflow at a 390-pixel viewport.
+- Historical storage identifiers are retained only for backward compatibility. Prior Git commits and earlier delivered archives are historical records, not rewritten.
+
+## Application checks
+
 - Syntax checks passed for the application, analysis engine, and local file readers.
 - Behaviour checks passed: keyword boundaries (Java versus JavaScript, SQL versus NoSQL), unsupported keywords, empty input, input-specific results, and escaped HTML.
 - Keeping an unfinished prompt does not add points. A numeric outcome in an edited bullet changes the score through reanalysis.

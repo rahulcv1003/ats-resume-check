@@ -1,4 +1,18 @@
 /* Public pages and product navigation. Shared colours live in styles.css. */
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.brand-prefix {
+  font-weight: 700;
+  font-size: 0.88em;
+  letter-spacing: -0.3px;
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+}
 .workspace-link {
   font-size: 11px;
   color: #687160;

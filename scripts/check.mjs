@@ -3,6 +3,9 @@ import fs from "node:fs/promises";
 import { analyze, containsTerm, reviewAnalysis } from "../dist/analysis.js";
 import { SAMPLE_RESUME, SAMPLE_JOB } from "../dist/data.js";
 import { esc } from "../dist/ui.js";
+import { BRAND } from "../dist/brand.js";
+import { readReports, clearReports } from "../dist/store.js";
+import { LEGACY_REVIEW_KEY, RETIRED_KEY } from "../dist/storage-migrations.js";
 
 assert(containsTerm("React developer using NodeJS", "Node.js"));
 assert(!containsTerm("Javascript is different from Java", "C++"));
@@ -53,6 +56,8 @@ for (const route of ["", "pricing/", "blog/"]) {
   assert(html.includes("application/ld+json"));
   assert(!/wizard.of.oz|interactive demo|sample report/i.test(html));
   assert(html.includes('name="description"'));
+  assert(html.includes(`content="${BRAND.name}"`));
+  assert(!/resume\s*studio/i.test(html));
 }
 const blog = await fs.readFile(
   new URL("../dist/blog/index.html", import.meta.url),
@@ -62,6 +67,39 @@ assert(
   !blog.includes('"@type":"Article"'),
   "Upcoming articles must not be presented as published articles",
 );
+const oldStorage = globalThis.localStorage;
+const saved = JSON.stringify([
+  { ...report, id: "existing-review", title: "Existing review" },
+]);
+const values = new Map([
+  [LEGACY_REVIEW_KEY, saved],
+  [RETIRED_KEY, "[]"],
+]);
+globalThis.localStorage = {
+  getItem: (key) => (values.has(key) ? values.get(key) : null),
+  setItem: (key, value) => values.set(key, String(value)),
+  removeItem: (key) => values.delete(key),
+};
+try {
+  assert.equal(readReports()[0].id, "existing-review");
+  assert.equal(values.get("ats-resume-check-reviews-v2"), saved);
+  assert.equal(
+    values.get(LEGACY_REVIEW_KEY),
+    saved,
+    "Migration must preserve the source records",
+  );
+  values.set("ats-resume-check-reviews-v2", "[]");
+  assert.equal(
+    readReports().length,
+    0,
+    "A current empty workspace must not resurrect old reviews",
+  );
+  assert(clearReports());
+  assert.equal(values.size, 0);
+} finally {
+  if (oldStorage === undefined) delete globalThis.localStorage;
+  else globalThis.localStorage = oldStorage;
+}
 console.log(
-  "Passed: real input scoring, keyword boundaries, empty inputs, honest edit rescoring, HTML escaping, and rendered SEO pages.",
+  "Passed: input scoring, keyword boundaries, edit rescoring, HTML escaping, branded SEO pages, and workspace migration.",
 );

@@ -1,6 +1,6 @@
 # GitHub repository
 
-Repository: https://github.com/rahulcv1003/resume-studio
+Repository: https://github.com/rahulcv1003/ats-resume-check
 
 Visibility: private. Default branch: `main`. The repository stores source code; GitHub Pages and automatic deployment are not enabled.
 
@@ -11,8 +11,8 @@ The initial upload used the connected GitHub integration because command-line Gi
 Sign in to GitHub through your preferred Git client, then clone the private repository. Follow [setup](SETUP.md), create a feature branch, commit your change, push it, and open a pull request. The GitHub check workflow runs automatically.
 
 ```sh
-git clone https://github.com/rahulcv1003/resume-studio.git
-cd resume-studio
+git clone https://github.com/rahulcv1003/ats-resume-check.git
+cd ats-resume-check
 git switch -c feature/my-change
 # Make and verify your change.
 git add <changed-files>

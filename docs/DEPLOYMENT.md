@@ -30,7 +30,7 @@ Do not publish `node_modules`, `.git`, local environment files, or development f
 - `/blog/`: upcoming career topics
 - `/#/workspace`, `/#/new`, `/#/review/<id>`, `/#/compare/<id>`: local browser workspace
 
-The app uses root-relative asset paths. A repository-subpath deployment such as `/resume-studio/` needs asset and route changes; it is not supported by the current output without those changes. A custom domain/root deployment does not have that issue.
+The app uses root-relative asset paths. A repository-subpath deployment such as `/ats-resume-check/` needs asset and route changes; it is not supported by the current output without those changes. A custom domain/root deployment does not have that issue.
 
 ## Before indexing
 

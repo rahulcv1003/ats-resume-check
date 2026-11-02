@@ -156,13 +156,13 @@ function render() {
                 : home();
   document.title =
     hash === "#/new"
-      ? "New resume review — Resume Studio"
+      ? "New resume review — ATS Resume Check"
       : hash === "#/workspace"
-        ? "Your workspace — Resume Studio"
+        ? "Your workspace — ATS Resume Check"
         : current && hash.startsWith("#/review/")
-          ? current.title + " — Resume Studio"
+          ? current.title + " — ATS Resume Check"
           : hash.startsWith("#/compare/")
-            ? "Compare versions — Resume Studio"
+            ? "Compare versions — ATS Resume Check"
             : PAGE_META[page].title;
   const robots = document.querySelector('meta[name="robots"]');
   if (robots)
@@ -235,7 +235,7 @@ function download(name, text) {
 function reportText() {
   const a = reviewAnalysis(current);
   return (
-    `RESUME STUDIO\n${current.title}\nResume alignment: ${a.score}/100\n\nText-based guidance. No hiring prediction.\n\n` +
+    `ATS RESUME CHECK\n${current.title}\nResume alignment: ${a.score}/100\n\nText-based guidance. No hiring prediction.\n\n` +
     a.parts.map((p) => `${p.label}: ${p.value}/${p.max}`).join("\n") +
     "\n\nJOB KEYWORDS\n" +
     a.matches
@@ -267,7 +267,7 @@ document.addEventListener("click", (e) => {
   else if (action === "method")
     openModal(
       "A score you can understand.",
-      `<p>Resume Studio compares the text in your resume with the job description using a fixed dictionary of technical and professional terms.</p><h3>Job keywords · 40 points</h3><p>The share of supported job keywords also mentioned in your resume. This checks terms and spelling variants, not how deeply you know a skill. If no supported terms are found, this part is unavailable and contributes zero points.</p><h3>Experience evidence · 30 points</h3><p>Ten points for having bullet points, plus up to twenty for the share with a recognised numeric outcome.</p><h3>Structure and contact · 20 points</h3><p>Six checks: experience, skills, education, email, professional link, and a 150–1,000 word range.</p><h3>Clear writing · 10 points</h3><p>The share of bullets beginning with a recognised action verb. Edits are checked again; keeping an edit does not automatically increase the score.</p><p>This is writing guidance. It does not reproduce an employer’s ATS, judge your qualifications, or predict an interview.</p>`,
+      `<p>ATS Resume Check compares the text in your resume with the job description using a fixed dictionary of technical and professional terms.</p><h3>Job keywords · 40 points</h3><p>The share of supported job keywords also mentioned in your resume. This checks terms and spelling variants, not how deeply you know a skill. If no supported terms are found, this part is unavailable and contributes zero points.</p><h3>Experience evidence · 30 points</h3><p>Ten points for having bullet points, plus up to twenty for the share with a recognised numeric outcome.</p><h3>Structure and contact · 20 points</h3><p>Six checks: experience, skills, education, email, professional link, and a 150–1,000 word range.</p><h3>Clear writing · 10 points</h3><p>The share of bullets beginning with a recognised action verb. Edits are checked again; keeping an edit does not automatically increase the score.</p><p>This is writing guidance. It does not reproduce an employer’s ATS, judge your qualifications, or predict an interview.</p>`,
     );
   else if (action === "privacy")
     openModal(
@@ -278,7 +278,7 @@ document.addEventListener("click", (e) => {
   else if (action === "clear-confirm")
     openModal(
       "Clear saved reviews?",
-      `<p>This removes the resumes, job descriptions, and edits saved by Resume Studio in this browser. Export anything you want to keep first.</p>`,
+      `<p>This removes the resumes, job descriptions, and edits saved by ATS Resume Check in this browser. Export anything you want to keep first.</p>`,
       `<div class="modal-actions">${button("Cancel", "close-modal", "secondary", "")}${button("Clear reviews", "clear", "danger", "")}</div>`,
     );
   else if (action === "clear") {
@@ -336,9 +336,9 @@ document.addEventListener("click", (e) => {
     document.querySelector(`[data-action="${action}"]`)?.focus();
   } else if (action === "compare") go("#/compare/" + current.id);
   else if (action === "export")
-    download("resume-studio-report.txt", reportText());
+    download("ats-resume-check-report.txt", reportText());
   else if (action === "export-resume")
-    download("resume-edited.txt", editedResume(current));
+    download("ats-resume-check-edited-resume.txt", editedResume(current));
   else if (action === "view-resume")
     openModal(
       "Extracted resume text",

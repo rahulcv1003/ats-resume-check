@@ -1,8 +1,8 @@
 {
-  "name": "resume-studio",
+  "name": "ats-resume-check",
   "version": "1.0.0",
   "private": true,
-  "description": "Local resume review workspace for Indian tech careers.",
+  "description": "ATS Resume Check: a local resume checker for Indian tech careers.",
   "engines": {
     "node": ">=22.13.0"
   },

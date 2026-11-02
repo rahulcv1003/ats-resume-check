@@ -1,11 +1,11 @@
 # Architecture
 
-Resume Studio is a static browser application with small ES modules. Node.js is used for local serving, rendering public HTML, and development checks. There is no application backend.
+ATS Resume Check is a static browser application with small ES modules. Node.js is used for local serving, rendering public HTML, and development checks. There is no application backend.
 
 ## Project layout
 
 ```text
-resume-studio/
+ats-resume-check/
 ├── .github/workflows/check.yml   # Checks on push and pull request
 ├── docs/                        # Setup, architecture, testing, deployment
 │   └── assets/                  # Product screenshot
@@ -19,6 +19,8 @@ resume-studio/
 │   ├── analysis.js             # Deterministic text checks
 │   ├── files.js                # PDF, DOCX, and TXT extraction
 │   ├── store.js                # Browser persistence
+│   ├── brand.js                # Product identity and homepage title
+│   ├── storage-migrations.js   # Preserve older browser workspaces
 │   ├── ui.js                   # Shared UI helpers and escaping
 │   ├── marketing.js            # Public layouts and page metadata
 │   ├── market.js               # Audience, pricing, upcoming topics
@@ -27,7 +29,7 @@ resume-studio/
 │   └── product.css             # Public-page styling
 ├── scripts/                    # Server, rendering, checks, vendor sync, fixtures
 ├── package.json
-└── Start Resume Studio.cmd
+└── Start ATS Resume Check.cmd
 ```
 
 Application modules live in `dist/` deliberately: the browser executes them directly, without a bundler. Public HTML files are generated from `marketing.js`; do not edit those HTML files as source.
@@ -46,9 +48,9 @@ The keyword dictionary is finite. Matching is based on terms and selected varian
 
 ## Storage
 
-The active key is `resume-studio-reviews-v2`. Each record contains an ID, title, selected filename, timestamp, extracted resume text, role text, original analysis, kept edits, custom wording, and skipped suggestions. Changing ports, browser profiles, or hostnames changes the workspace origin.
+The active key is `ats-resume-check-reviews-v2`. Each record contains an ID, title, selected filename, timestamp, extracted resume text, role text, original analysis, kept edits, custom wording, and skipped suggestions. Changing ports, browser profiles, or hostnames changes the workspace origin.
 
-Earlier records under `resume-studio-v1` are preserved but not displayed. The clear-workspace action removes both project keys after its confirmation dialog. Clearing storage does not remove downloaded exports or the original uploaded file.
+Existing reviews are copied from the earlier storage key on first use of the new name. The original records remain intact. Historical identifiers appear only in `storage-migrations.js` for backward compatibility. The clear-workspace action removes the active and historical keys after its confirmation dialog. Clearing storage does not remove downloaded exports or the original uploaded file.
 
 ## Public pages and SEO
 
