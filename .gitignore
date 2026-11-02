@@ -1,0 +1,12 @@
+node_modules/
+*.log
+.openai/
+.env
+.env.*
+!.env.example
+work/
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+dist/sitemap.xml
