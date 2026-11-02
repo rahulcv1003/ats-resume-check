@@ -1,0 +1,14 @@
+# Verification — November 2, 2026
+
+- Syntax checks passed for the application, analysis engine, and local file readers.
+- Behaviour checks passed: keyword boundaries (Java versus JavaScript, SQL versus NoSQL), unsupported keywords, empty input, input-specific results, and escaped HTML.
+- Keeping an unfinished prompt does not add points. A numeric outcome in an edited bullet changes the score through reanalysis.
+- Three public routes return rendered HTML with unique metadata, structured data, and a heading before JavaScript runs.
+- Pricing navigation and plan-details dialogs work. No payment form, billing service, or charge is present.
+- Blog filtering to Data careers shows the matching upcoming topic. No fabricated full article or Article schema is present.
+- Synthetic PDF and DOCX resumes were read in Chrome; their extracted text appeared in the editable preview. A PDF reader cleanup issue found in the first check was fixed and the PDF path was retested successfully.
+- An uploaded synthetic Word resume produced a 70/100 report. Editing its SQL bullet to include a numeric outcome produced an 80/100 comparison using the actual edited text.
+- Homepage inspected in desktop Chrome. Mobile blog inspected at 390 pixels, without horizontal overflow.
+- Earlier fixed-score browser records are preserved under the old key, separate from active reviews.
+
+Limits: OCR, semantic skill assessment, employer ATS validation, paid checkout, human-review fulfilment, public search indexing, and full blog articles are not implemented. The app explains relevant limits without development-status banners.

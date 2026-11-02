@@ -1,0 +1,24 @@
+{
+  "name": "resume-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local resume review workspace for Indian tech careers.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-pages.mjs",
+    "vendor": "node scripts/sync-vendor.mjs",
+    "fixtures": "node scripts/create-fixtures.mjs",
+    "start": "node scripts/server.mjs",
+    "check": "node scripts/build-pages.mjs && node --check dist/app.js && node --check dist/analysis.js && node --check dist/files.js && node scripts/check.mjs"
+  },
+  "dependencies": {
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.2"
+  }
+}
