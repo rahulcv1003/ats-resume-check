@@ -51,6 +51,7 @@ Review content, job descriptions, and edits are stored locally. They do not sync
 | Product positioning and monetization assumptions | [PRODUCT-NOTES.md](PRODUCT-NOTES.md) |
 | Recorded verification | [VERIFICATION.md](VERIFICATION.md) |
 | Contribution workflow | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| GitHub access and the original local checkout | [docs/GITHUB.md](docs/GITHUB.md) |
 | Reader libraries and licenses | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
 
 Public page content lives in `dist/marketing.js`; audience, plans, and upcoming topics live in `dist/market.js`. Text checks live in `dist/analysis.js`. These are browser-native modules, so there is no frontend bundler. Run `npm run build` after changing public-page content and refresh the browser.
