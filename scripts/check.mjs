@@ -121,3 +121,9 @@ const wrongDocument = compareReviews({resume:SAMPLE_RESUME,job:SAMPLE_JOB},{resu
 assert.equal(wrongDocument.reviewUpload, true);
 assert.equal(wrongDocument.writing.length, 0, "An unrelated upload must not be called better writing");
 assert(wrongDocument.lost.includes("Experience section"));
+
+const versionedHome = await fs.readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+assert.match(versionedHome, /src="\/app\.js\?v=[a-f0-9]{12}"/);
+assert.match(versionedHome, /href="\/product\.css\?v=[a-f0-9]{12}"/);
+const moduleMap = JSON.parse(versionedHome.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);
+assert.match(moduleMap.imports["/analysis.js"], /^\/analysis\.js\?v=[a-f0-9]{12}$/);

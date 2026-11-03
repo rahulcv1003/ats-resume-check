@@ -14,6 +14,8 @@ const types = {
 };
 http
   .createServer((request, response) => {
+    // Local edits must appear after reload, including imported modules.
+    response.setHeader("Cache-Control", "no-store");
     let target;
     try {
       const url = new URL(request.url, "http://localhost");
