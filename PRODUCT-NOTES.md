@@ -12,7 +12,7 @@ For a commercial reference, [Jobscan's own pricing comparison](https://www.jobsc
 
 ## Proposed offer
 
-- Free: text-based resume and job comparison, structure checks, edits, local storage, text exports. Currently available without a usage cap.
+- Free: text-based resume and job comparison, structure checks, copyable suggestions, revision uploads, local storage, report exports. Currently available without a usage cap.
 - ₹499 one-time job-search pack: intended bundle of ten reviews and version management. Coming soon; no checkout, entitlement system, or billing integration.
 - ₹1,499 expert review: intended human review plus one follow-up. Coming soon; no reviewer is claimed to be available and no order is accepted.
 
@@ -33,3 +33,8 @@ When a public domain is selected, set SITE_URL to its HTTPS origin and run npm r
 The analyser is deterministic and local. It measures a finite keyword dictionary, selected headings and contact fields, bullet structure, a numeric-outcome pattern, and selected action verbs. It does not semantically assess experience, guarantee accurate parsing, reproduce employer ATS software, or predict interviews. Scanned PDFs need text supplied by the user; OCR is not included.
 
 The old fixed-score reports remain untouched in their older browser-storage key and are no longer displayed in the active workspace. New reviews use a separate versioned key and contain the actual extracted text and job description. The privacy dialog explains the storage change.
+
+
+## Suggestions and revision uploads
+
+The product provides suggestions; it never edits an uploaded PDF or Word file. Users copy examples, replace placeholders with verified details in their original document, and upload a revised resume. Each revision retains the previous resume text and the same job description for comparison, even if the earlier workspace card is later evicted. Scores use only submitted resume text. Previous in-app draft edits do not affect scores. Comparison shows keyword and section changes, numeric outcome counts, and writing flags no longer detected. Processing and storage remain local to the browser; no AI service, payment collection, or account is required.

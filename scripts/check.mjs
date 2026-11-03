@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { analyze, containsTerm, reviewAnalysis } from "../dist/analysis.js";
+import { analyze, containsTerm, reviewAnalysis, compareReviews } from "../dist/analysis.js";
 import { SAMPLE_RESUME, SAMPLE_JOB } from "../dist/data.js";
 import { esc } from "../dist/ui.js";
 import { BRAND } from "../dist/brand.js";
@@ -43,8 +43,8 @@ assert.equal(
 report.edits.impact =
   "Led onboarding changes, reducing time to first value by 25 percent.";
 assert(
-  reviewAnalysis(report).score > original.score,
-  "A verified numeric outcome changes text checks",
+  reviewAnalysis(report).score === original.score,
+  "Draft wording must not change the uploaded resume score",
 );
 assert.equal(esc('<img onerror="bad">'), "&lt;img onerror=&quot;bad&quot;&gt;");
 for (const route of ["", "pricing/", "blog/"]) {
@@ -105,3 +105,9 @@ try {
 console.log(
   "Passed: input scoring, keyword boundaries, edit rescoring, HTML escaping, branded SEO pages, and workspace migration.",
 );
+
+const revised = { ...report, resume: SAMPLE_RESUME.replace(original.suggestions.find(s => s.id === "impact").before, report.edits.impact) };
+const delta = compareReviews(report, revised);
+assert(delta.after > delta.before, "An uploaded revision with numeric evidence changes measured checks");
+assert(delta.changes.some(x => x.includes("numeric outcomes")));
+assert.equal(compareReviews(report, report).changes.length, 0);

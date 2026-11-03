@@ -2,7 +2,7 @@
 
 A local resume review workspace for Indian tech professionals making their next career move.
 
-Compare a resume with a job description, review the keywords and basic writing checks, make your edits, and see the difference. Files are read on your device. No ChatGPT sign-in, AI service, database, or API key is required.
+Compare a resume with a job description, review the keywords and basic writing checks, edit your original document, upload the revision, and see the difference. Files are read on your device. No ChatGPT sign-in, AI service, database, or API key is required.
 
 ![ATS Resume Check homepage](docs/assets/homepage.png)
 
@@ -27,7 +27,7 @@ The checked-in `dist/` folder includes the site and browser file readers. Runnin
 - PDF, DOCX, and TXT reading with an editable text preview.
 - Resume and job keyword comparison using transparent local rules.
 - Structure, contact, experience-bullet, and writing checks.
-- Editable suggestions, version comparison, and scores recalculated from revised text.
+- Copyable suggestions with evidence, revision uploads, and comparison against the same job description.
 - Up to twelve reviews stored on the current browser, with plain text exports.
 - Responsive public pages, INR pricing, and a blog index with topic filtering.
 - Rendered public HTML, page metadata, structured data, and optional domain-specific canonicals and sitemap.
@@ -38,7 +38,7 @@ The score is a writing aid, not an employer ATS result or a hiring prediction. I
 
 The initial audience is Indian professionals with 3–8 years in product, data, and software roles. Pricing is a working hypothesis: a free check, a planned ₹499 job-search pack, and a planned ₹1,499 expert review. Paid plans are marked coming soon; there is no checkout or payment collection. Blog cards describe upcoming topics, not completed articles.
 
-Review content, job descriptions, and edits are stored locally. They do not sync across browsers or devices. Read the in-product privacy dialog before using shared computers.
+Review content, job descriptions, and revision snapshots are stored locally. They do not sync across browsers or devices. Read the in-product privacy dialog before using shared computers.
 
 ## Project guide
 
@@ -64,3 +64,8 @@ npm run vendor    # Refresh pinned local browser readers and licenses
 ```
 
 The GitHub workflow runs checks; it does not deploy or charge anyone. The current site runs locally. A public domain and real articles are still needed for public search indexing.
+
+
+## Suggestions and revision uploads
+
+The product provides suggestions; it never edits an uploaded PDF or Word file. Users copy examples, replace placeholders with verified details in their original document, and upload a revised resume. Each revision retains the previous resume text and the same job description for comparison, even if the earlier workspace card is later evicted. Scores use only submitted resume text. Previous in-app draft edits do not affect scores. Comparison shows keyword and section changes, numeric outcome counts, and writing flags no longer detected. Processing and storage remain local to the browser; no AI service, payment collection, or account is required.

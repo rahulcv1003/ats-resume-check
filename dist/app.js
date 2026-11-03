@@ -10,7 +10,7 @@ import {
 } from "./marketing.js";
 import { POSTS } from "./market.js";
 import { readReports, saveReport, clearReports, scoreOf } from "./store.js";
-import { analyze, editedResume, reviewAnalysis } from "./analysis.js";
+import { analyze, reviewAnalysis, compareReviews } from "./analysis.js";
 import { extractText } from "./files.js";
 
 const app = document.querySelector("#app"),
@@ -23,6 +23,7 @@ let current = null,
   reading = false,
   busy = false,
   draft = { title: "", resume: "", job: "" },
+  revisionSource = null,
   toastTimer;
 const dateLabel = (d) =>
   new Intl.DateTimeFormat("en-IN", { month: "short", day: "numeric" }).format(
@@ -43,24 +44,22 @@ function go(path) {
 function workspace() {
   const reports = readReports();
   return shell(
-    `<section class="container workspace-page"><div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h1>Your next move starts here.</h1><p>One role at a time. One clearer application.</p></div>${button("New review", "new", "primary", "plus")}</div>${reports.length ? `<div class="review-grid">${reports.map((r) => `<a class="review-card" href="/#/review/${esc(r.id)}"><div class="card-top"><span class="file-tile">${icon("file")}</span>${pill(r.example ? "Example review" : "Resume review", "neutral")}</div><h3>${esc(r.title)}</h3><p>${esc(r.filename)}</p><div class="review-card-bottom"><span>${dateLabel(r.created)} · ${r.applied.length} edit${r.applied.length === 1 ? "" : "s"} kept</span><strong>${scoreOf(r)}<span>/100</span>${icon("arrow")}</strong></div></a>`).join("")}<button class="new-card" data-action="new">${icon("plus")} Start another review</button></div>` : `<div class="empty-workspace"><div class="empty-illustration">${icon("file")}</div><div><h3>Your reviews will live here.</h3><p>Add your resume and the role you want to apply for.</p></div>${button("Review my resume", "new", "secondary", "arrow")}</div>`}<p class="workspace-note">Saved on this browser. Your resume is never sent to a server.</p></section>`,
+    `<section class="container workspace-page"><div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h1>Your next move starts here.</h1><p>One role at a time. One clearer application.</p></div>${button("New review", "new", "primary", "plus")}</div>${reports.length ? `<div class="review-grid">${reports.map((r) => `<a class="review-card" href="/#/review/${esc(r.id)}"><div class="card-top"><span class="file-tile">${icon("file")}</span>${pill(r.example ? "Example review" : "Resume review", "neutral")}</div><h3>${esc(r.title)}</h3><p>${esc(r.filename)}</p><div class="review-card-bottom"><span>${dateLabel(r.created)} · ${r.previous ? "Revised resume" : "Original resume"}</span><strong>${scoreOf(r)}<span>/100</span>${icon("arrow")}</strong></div></a>`).join("")}<button class="new-card" data-action="new">${icon("plus")} Start another review</button></div>` : `<div class="empty-workspace"><div class="empty-illustration">${icon("file")}</div><div><h3>Your reviews will live here.</h3><p>Add your resume and the role you want to apply for.</p></div>${button("Review my resume", "new", "secondary", "arrow")}</div>`}<p class="workspace-note">Saved on this browser. Your resume is never sent to a server.</p></section>`,
     "workspace",
   );
 }
 function newReview() {
   return shell(
-    `<div class="container narrow-flow"><a class="back-link" href="/#/workspace">${icon("back")} Workspace</a><div class="flow-heading"><span class="eyebrow">NEW REVIEW</span><h1>Let’s look at your next role.</h1><p>Add your resume and the job description. We’ll check the text, side by side.</p></div><div class="input-layout"><form id="review-form" class="input-card" novalidate><div class="input-section"><div class="numbered-heading"><span>1</span><div><h2>Your resume</h2><p>Upload a file or paste the text you want to review.</p></div></div><div class="segmented" role="tablist" aria-label="Resume input"><button type="button" role="tab" aria-selected="${inputMode === "upload"}" data-action="input-upload" class="${inputMode === "upload" ? "selected" : ""}">${icon("upload")} Upload file</button><button type="button" role="tab" aria-selected="${inputMode === "paste"}" data-action="input-paste" class="${inputMode === "paste" ? "selected" : ""}">${icon("edit")} Paste text</button></div>${inputMode === "upload" ? `<label class="dropzone ${file ? "has-file" : ""}" id="dropzone"><input id="resume-file" type="file" accept=".pdf,.docx,.txt" aria-label="Choose your resume" ${reading ? "disabled" : ""}/><span class="upload-symbol">${icon(file ? "file" : "upload")}</span><strong>${reading ? "Reading your resume…" : file ? esc(file.name) : "Drop your resume here"}</strong><span>${file ? "Click to choose another file" : "or click to choose a file"}</span><small>PDF, DOCX, or TXT · Up to 10 MB</small></label><p class="form-error" role="alert">${esc(fileError)}</p>` : ""}${inputMode === "paste" || draft.resume ? `<label class="field-label" for="resume-text">${inputMode === "upload" ? "Check the extracted text" : "Resume text"}</label><textarea id="resume-text" name="resume" rows="10" maxlength="60000" placeholder="Paste your resume here…">${esc(draft.resume)}</textarea>${inputMode === "upload" ? '<p class="input-hint">Check the reading order and make any corrections before continuing.</p>' : ""}` : ""}<div class="sample-inline"><span>Need an example?</span><button type="button" class="text-link" data-action="fill-example">Use an example resume and role ${icon("arrow")}</button></div></div><div class="input-section"><div class="numbered-heading"><span>2</span><div><h2>The role you have in mind</h2><p>Use the full responsibilities and requirements.</p></div></div><label class="field-label" for="review-title">Role or company <span>Optional</span></label><input id="review-title" name="title" type="text" maxlength="100" placeholder="e.g. Product Manager · Bengaluru" value="${esc(draft.title)}"/><label class="field-label" for="job-text">Job description</label><textarea id="job-text" name="job" rows="8" maxlength="40000" placeholder="Paste the job description…">${esc(draft.job)}</textarea></div><div class="form-bottom"><p id="form-error" class="form-error" role="alert"></p>${button("Review my resume", "submit", "primary", "arrow", `type="submit" ${reading ? "disabled" : ""}`)}<p class="input-hint">Your file is read on your device. No account needed.</p></div></form><aside class="flow-aside"><div class="aside-icon">${icon("file")}</div><h3>Your experience.<br>The role’s requirements.</h3><p>See which keywords are mentioned, check the basics, and choose the edits that make your work clearer.</p><hr/><div class="aside-row">${icon("shield")}<div><strong>Only on your device</strong><p>Your resume and job description stay in this browser.</p></div></div><div class="aside-row">${icon("info")}<div><strong>A clear starting point</strong><p>The score uses text-based checks. It does not predict an interview or reproduce an employer’s ATS.</p></div></div></aside></div></div>`,
+    `<div class="container narrow-flow"><a class="back-link" href="/#/workspace">${icon("back")} Workspace</a><div class="flow-heading"><span class="eyebrow">NEW REVIEW</span><h1>Let’s look at your next role.</h1><p>${revisionSource ? "Upload your revised resume. The job description is kept for comparison." : "Upload your resume and add the role. Review suggestions, edit your original document, then re-upload."}</p></div><div class="input-layout"><form id="review-form" class="input-card" novalidate><div class="input-section"><div class="numbered-heading"><span>1</span><div><h2>Your resume</h2><p>Upload a file or paste the text you want to review.</p></div></div><div class="segmented" role="tablist" aria-label="Resume input"><button type="button" role="tab" aria-selected="${inputMode === "upload"}" data-action="input-upload" class="${inputMode === "upload" ? "selected" : ""}">${icon("upload")} Upload file</button><button type="button" role="tab" aria-selected="${inputMode === "paste"}" data-action="input-paste" class="${inputMode === "paste" ? "selected" : ""}">${icon("edit")} Paste text</button></div>${inputMode === "upload" ? `<label class="dropzone ${file ? "has-file" : ""}" id="dropzone"><input id="resume-file" type="file" accept=".pdf,.docx,.txt" aria-label="Choose your resume" ${reading ? "disabled" : ""}/><span class="upload-symbol">${icon(file ? "file" : "upload")}</span><strong>${reading ? "Reading your resume…" : file ? esc(file.name) : "Drop your resume here"}</strong><span>${file ? "Click to choose another file" : "or click to choose a file"}</span><small>PDF, DOCX, or TXT · Up to 10 MB</small></label><p class="form-error" role="alert">${esc(fileError)}</p>` : ""}${inputMode === "paste" || draft.resume ? `<label class="field-label" for="resume-text">${inputMode === "upload" ? "Check the extracted text" : "Resume text"}</label><textarea id="resume-text" name="resume" rows="10" maxlength="60000" placeholder="Paste your resume here…">${esc(draft.resume)}</textarea>${inputMode === "upload" ? '<p class="input-hint">Check the reading order and make any corrections before continuing.</p>' : ""}` : ""}<div class="sample-inline"><span>Need an example?</span><button type="button" class="text-link" data-action="fill-example">Use an example resume and role ${icon("arrow")}</button></div></div><div class="input-section"><div class="numbered-heading"><span>2</span><div><h2>The role you have in mind</h2><p>Use the full responsibilities and requirements.</p></div></div><label class="field-label" for="review-title">Role or company <span>Optional</span></label><input id="review-title" name="title" type="text" maxlength="100" placeholder="e.g. Product Manager · Bengaluru" value="${esc(draft.title)}"/><label class="field-label" for="job-text">Job description</label><textarea id="job-text" name="job" ${revisionSource ? "readonly" : ""} rows="8" maxlength="40000" placeholder="Paste the job description…">${esc(draft.job)}</textarea></div><div class="form-bottom"><p id="form-error" class="form-error" role="alert"></p>${button("Review my resume", "submit", "primary", "arrow", `type="submit" ${reading ? "disabled" : ""}`)}<p class="input-hint">Your file is read on your device. You make changes in your original document.</p></div></form><aside class="flow-aside"><div class="aside-icon">${icon("file")}</div><h3>Your experience.<br>The role’s requirements.</h3><p>See which keywords are mentioned, check the basics, and choose the edits that make your work clearer.</p><hr/><div class="aside-row">${icon("shield")}<div><strong>Only on your device</strong><p>Your resume and job description stay in this browser.</p></div></div><div class="aside-row">${icon("info")}<div><strong>A clear starting point</strong><p>The score uses text-based checks. It does not predict an interview or reproduce an employer’s ATS.</p></div></div></aside></div></div>`,
     "workspace",
   );
 }
 function report() {
   if (!current) return notFound();
   const a = reviewAnalysis(current),
-    remaining = current.analysis.suggestions.filter(
-      (s) => !current.applied.includes(s.id),
-    ).length;
+    remaining = current.analysis.suggestions.filter(s => !current.dismissed.includes(s.id)).length;
   return shell(
-    `<div class="container report-page"><div class="report-top"><a class="back-link" href="/#/workspace">${icon("back")} Workspace</a><div>${button("Export report", "export", "secondary", "download")}${button("New review", "new", "text", "plus")}</div></div><div class="report-heading"><div><div class="eyebrow">RESUME REVIEW / ${dateLabel(current.created).toUpperCase()}</div><h1>${esc(current.title)}</h1><p>${esc(current.filename)}</p></div>${pill(current.example ? "Example review" : "Text review", "neutral")}</div><div class="report-notice">${icon("info")}<span>Based on extracted text and a keyword dictionary. A guide for your next edit, not a prediction of an employer’s decision.</span><button class="text-link" data-action="method">How scoring works</button></div><div class="report-layout"><aside class="score-panel"><span class="eyebrow">RESUME ALIGNMENT</span>${ring(a.score)}<h2>${a.score >= 75 ? "A strong foundation." : a.score >= 50 ? "A useful starting point." : "Room to make it clearer."}</h2><p>${a.coverageAvailable ? "Check the evidence, then decide which details to strengthen." : "No supported job keywords were detected. Keyword alignment is unavailable and contributes zero points."}</p><div class="score-breakdown">${a.parts.map((p) => `<div><span>${p.label}</span><strong>${p.value}<small>/${p.max}</small></strong><div class="mini-bar"><i style="width:${(p.value / p.max) * 100}%"></i></div></div>`).join("")}</div><button class="text-link" data-action="method">Understand your score ${icon("arrow")}</button><div class="score-footnote">Text checks · No hiring prediction</div></aside><div class="report-content"><div class="report-tabs" role="tablist" aria-label="Report sections">${[
+    `<div class="container report-page"><div class="report-top"><a class="back-link" href="/#/workspace">${icon("back")} Workspace</a><div>${button("Export report", "export", "secondary", "download")}${button("New review", "new", "text", "plus")}</div></div><div class="report-heading"><div><div class="eyebrow">RESUME REVIEW / ${dateLabel(current.created).toUpperCase()}</div><h1>${esc(current.title)}</h1><p>${esc(current.filename)}</p></div>${pill(current.example ? "Example review" : "Text review", "neutral")}</div><div class="report-notice">${icon("info")}<span>Based on extracted text and a keyword dictionary. A guide for your next edit, not a prediction of an employer’s decision.</span><button class="text-link" data-action="method">How scoring works</button></div><div class="report-layout"><aside class="score-panel"><span class="eyebrow">RESUME REVIEW SCORE</span>${ring(a.score)}<h2>${a.score >= 75 ? "A strong foundation." : a.score >= 50 ? "A useful starting point." : "Room to make it clearer."}</h2><p>${a.coverageAvailable ? "Check the evidence, then decide which details to strengthen." : "No supported job keywords were detected. Keyword alignment is unavailable and contributes zero points."}</p><div class="score-breakdown">${a.parts.map((p) => `<div><span>${p.label}</span><strong>${p.value}<small>/${p.max}</small></strong><div class="mini-bar"><i style="width:${(p.value / p.max) * 100}%"></i></div></div>`).join("")}</div><button class="text-link" data-action="method">Understand your score ${icon("arrow")}</button><div class="score-footnote">Text checks · No hiring prediction</div></aside><div class="report-content"><div class="report-tabs" role="tablist" aria-label="Report sections">${[
       ["overview", "Your next edits"],
       ["match", "Job match"],
       ["format", "Resume check"],
@@ -71,21 +70,13 @@ function report() {
       )
       .join(
         "",
-      )}</div>${activeTab === "overview" ? overview() : activeTab === "match" ? match(a) : format(a)}<section class="next-step-card"><div class="next-step-icon">${icon("compare")}</div><div><h3>A small edit can tell a clearer story.</h3><p>Compare the original with the wording you’ve kept.</p></div>${button("Compare versions", "compare", "secondary", "arrow")}</section></div></div></div>`,
+      )}</div>${activeTab === "overview" ? overview() : activeTab === "match" ? match(a) : format(a)}<section class="next-step-card"><div class="next-step-icon">${icon("compare")}</div><div><h3>Ready to check your changes?</h3><p>Edit your original document, then upload a revision against the same role.</p></div>${button("Upload revised resume", "revise", "secondary", "upload")}${current.previous ? button("Compare versions", "compare", "text", "arrow") : ""}</section></div></div></div>`,
     "workspace",
   );
 }
 function overview() {
   const suggestions = current.analysis.suggestions;
-  return `<div class="tab-intro"><span class="eyebrow">YOUR EXPERIENCE, IN FOCUS</span><h2>${suggestions.length ? "Start with these edits." : "The basics are in place."}</h2><p>${suggestions.length ? "Keep what is accurate. Make the wording your own." : "No writing suggestions from these checks. Review the job match for details the role asks for."}</p></div><div class="suggestions">${suggestions
-    .map((s, i) => {
-      const applied = current.applied.includes(s.id),
-        dismissed = current.dismissed.includes(s.id);
-      return `<article class="suggestion-card ${applied ? "is-applied" : ""} ${dismissed ? "is-dismissed" : ""}"><div class="suggestion-head"><span class="suggestion-index">${applied ? icon("check") : String(i + 1).padStart(2, "0")}</span><span class="category">${esc(s.category)}</span><span class="impact-label">${applied ? "Edit kept" : dismissed ? "Skipped" : "Worth a closer look"}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.detail)}</p>${dismissed ? `<button class="text-link" data-action="restore-${s.id}">Show suggestion ${icon("arrow")}</button>` : `<div class="before-after"><div><span class="mini-label">ORIGINAL</span><p>${esc(s.before)}</p></div><div><span class="mini-label">${applied ? "YOUR EDIT" : "STARTING WORDING"}</span><p>${esc(current.edits[s.id] || s.after)}</p></div></div><p class="suggestion-note">${icon("info")}${esc(s.note)}</p><div class="suggestion-actions">${button(applied ? "Undo edit" : "Keep this edit", `${applied ? "undo" : "keep"}-${s.id}`, applied ? "text" : "secondary", applied ? "back" : "check")}${button("Edit wording", `edit-${s.id}`, "text", "edit")}<button class="why-button" data-action="why-${s.id}">Why this matters</button>${!applied ? `<button class="skip-button" data-action="dismiss-${s.id}" aria-label="Skip ${esc(s.title)}">Skip</button>` : ""}</div>`}</article>`;
-    })
-    .join(
-      "",
-    )}</div><div class="soft-note">${icon("info")}<p>Missing keywords are listed under Job match. Add a skill only if you have the experience to support it.</p></div>`;
+  return `<div class="tab-intro"><span class="eyebrow">PRIORITY SUGGESTIONS</span><h2>Start with these changes.</h2><p>Edit your original document yourself. Adapt examples using facts you can support. Your uploaded file is never changed.</p></div><div class="suggestions">${suggestions.map((s,i) => `<article class="suggestion-card"><div class="suggestion-head"><span class="suggestion-index">${i+1}</span><span class="category">${esc(s.category)}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.detail)}</p>${current.dismissed.includes(s.id) ? `<button class="text-link" data-action="restore-${s.id}">Show suggestion</button>` : `<div class="before-after"><div><span class="mini-label">RESUME EVIDENCE</span><p>${esc(s.before)}</p></div><div><span class="mini-label">EXAMPLE TO ADAPT</span><p>${esc(s.after)}</p></div></div><p>${esc(s.why)}</p><p class="suggestion-note">${esc(s.note)}</p><div class="suggestion-actions">${button("Copy example", "copy-"+s.id, "secondary", "file")}<button class="skip-button" data-action="dismiss-${s.id}">Skip</button></div>`}</article>`).join("")}</div><div class="soft-note"><p>Review missing keywords under Job match and section checks under Resume check. Add skills only if true. Copying suggestions does not change your score. Upload your revised document to check changes.</p></div>`;
 }
 function match(a) {
   return `<div class="tab-intro"><span class="eyebrow">THE ROLE, SIDE BY SIDE</span><h2>Make the connection clear.</h2><p>Matching terms is a starting point. It does not assess depth, experience level, or suitability.</p></div><div class="match-summary"><strong>${a.matches.filter((m) => m.found).length}<span>of ${a.matches.length} supported job keywords mentioned</span></strong><p>${a.coverageAvailable ? "Exact terms and a small set of spelling variants are checked." : "No supported keywords found in this job description. Other requirements may still be important."}</p></div><div class="check-list">${a.matches.map((m) => `<article><span class="status-symbol ${m.found ? "found" : "gap"}">${icon(m.found ? "check" : "info")}</span><div><h3>${esc(m.term)}</h3><p>${m.found ? esc(m.evidence) : "Not found in the resume text. Add relevant evidence only if accurate."}</p></div>${pill(m.found ? "Mentioned" : "Not shown", m.found ? "green" : "neutral")}</article>`).join("")}</div><details class="job-details"><summary>Read the job description ${icon("chevron")}</summary><pre>${esc(current.job)}</pre></details>`;
@@ -93,36 +84,11 @@ function match(a) {
 function format(a) {
   return `<div class="tab-intro"><span class="eyebrow">THE BASICS, COVERED</span><h2>Easy to read. Easy to follow.</h2><p>${a.words} words · ${a.bulletCount} bullet points detected · ${a.quantified} with a recognised numeric outcome.</p></div><div class="check-list">${a.checks.map((c) => `<article><span class="status-symbol ${c.ok ? "found" : "partial"}">${icon(c.ok ? "check" : "info")}</span><div><h3>${c.title}</h3><p>${esc(c.detail)}</p></div>${pill(c.ok ? "Found" : "Review", c.ok ? "green" : "neutral")}</article>`).join("")}</div><div class="soft-note">${icon("info")}<p>These checks use the extracted text. They do not inspect visual layout, font size, tables, or an employer’s ATS parser.</p></div>${button("Read extracted resume", "view-resume", "secondary", "file")}`;
 }
-function resumeHtml(text, revised = false) {
-  return text
-    .split("\n")
-    .map((line, i) => {
-      const changed =
-        revised &&
-        current.analysis.suggestions.some(
-          (s) =>
-            current.applied.includes(s.id) &&
-            line.includes(current.edits[s.id] || s.after),
-        );
-      if (i === 0) return `<h2>${esc(line)}</h2>`;
-      if (
-        /^(summary|experience|education|skills|projects|certifications)$/i.test(
-          line.trim(),
-        )
-      )
-        return `<h4>${esc(line)}</h4>`;
-      return `<p class="${changed ? "changed" : ""}">${esc(line) || "&nbsp;"}</p>`;
-    })
-    .join("");
-}
 function comparison() {
   if (!current) return notFound();
-  const score = scoreOf(current),
-    difference = score - current.analysis.score;
-  return shell(
-    `<div class="container compare-page"><a class="back-link" href="/#/review/${current.id}">${icon("back")} Back to review</a><div class="flow-heading"><span class="eyebrow">VERSION COMPARISON</span><h1>Your work, a little clearer.</h1><p>${current.applied.length} edit${current.applied.length === 1 ? "" : "s"} kept. Check every detail before using the revised text.</p></div><div class="compare-score-bar"><div><span class="mini-label">ORIGINAL</span><strong>${current.analysis.score}<span>/100</span></strong></div><div class="compare-arrow">${icon("arrow")}</div><div><span class="mini-label">WITH YOUR EDITS</span><strong>${score}<span>/100</span></strong></div><div class="compare-gain">${pill((difference >= 0 ? "+" : "") + difference + " points", "green")}<p>Recalculated from the edited text.</p></div>${button("Export edited text", "export-resume", "secondary", "download")}</div><div class="compare-columns"><article class="document-view"><div class="document-toolbar"><span>Original</span>${pill("Resume", "neutral")}</div><div class="resume-document">${resumeHtml(current.resume)}</div></article><article class="document-view revised"><div class="document-toolbar"><span>With your edits</span>${pill(current.applied.length + (current.applied.length === 1 ? " edit kept" : " edits kept"), "green")}</div><div class="resume-document">${resumeHtml(editedResume(current), true)}</div></article></div><div class="soft-note">${icon("info")}<p>Replace bracketed prompts with verified details. Exports contain text, not your original document layout.</p></div></div>`,
-    "workspace",
-  );
+  if (!current.previous) return shell(`<section class="container narrow-flow"><h1>Upload a revision to compare.</h1>${button("Upload revised resume", "revise", "primary", "upload")}</section>`, "workspace");
+  const previous = current.previous, delta = compareReviews(previous, current);
+  return shell(`<div class="container compare-page"><a class="back-link" href="/#/review/${esc(current.id)}">Back to review</a><div class="flow-heading"><span class="eyebrow">VERSION COMPARISON</span><h1>See what changed.</h1><p>Same job description. Text checks do not assess visual layout or predict hiring.</p></div><div class="compare-score-bar"><div><span class="mini-label">PREVIOUS REVIEW SCORE</span><strong>${delta.before}/100</strong></div><div><span class="mini-label">REVISED REVIEW SCORE</span><strong>${delta.after}/100</strong></div><p>${delta.after-delta.before} point change</p></div><section class="input-card"><h2>Changes detected</h2><ul>${delta.changes.map(x=>`<li>${esc(x)}</li>`).join("") || "<li>No changes in measured checks. Read both versions to assess wording improvements.</li>"}</ul></section><div class="compare-columns"><article class="document-view"><div class="document-toolbar">Previous: ${esc(previous.filename)}</div><pre class="sample-pre">${esc(previous.resume)}</pre></article><article class="document-view"><div class="document-toolbar">Revised: ${esc(current.filename)}</div><pre class="sample-pre">${esc(current.resume)}</pre></article></div></div>`, "workspace");
 }
 function notFound() {
   return shell(
@@ -187,7 +153,7 @@ function persist() {
 }
 function createReview(example = false) {
   const resume = draft.resume.trim(),
-    job = draft.job.trim();
+    job = revisionSource ? revisionSource.job : draft.job.trim();
   current = {
     id: crypto.randomUUID(),
     title: draft.title.trim() || "Resume review",
@@ -200,7 +166,9 @@ function createReview(example = false) {
     edits: {},
     dismissed: [],
     example,
+    previous: revisionSource ? { resume: revisionSource.resume, job: revisionSource.job, filename: revisionSource.filename } : null,
   };
+  revisionSource = null;
   persist();
   activeTab = "overview";
   go("#/review/" + current.id);
@@ -233,22 +201,7 @@ function download(name, text) {
   toast("Your download is ready.");
 }
 function reportText() {
-  const a = reviewAnalysis(current);
-  return (
-    `ATS RESUME CHECK\n${current.title}\nResume alignment: ${a.score}/100\n\nText-based guidance. No hiring prediction.\n\n` +
-    a.parts.map((p) => `${p.label}: ${p.value}/${p.max}`).join("\n") +
-    "\n\nJOB KEYWORDS\n" +
-    a.matches
-      .map((m) => `${m.term}: ${m.found ? "Mentioned" : "Not found"}`)
-      .join("\n") +
-    "\n\nYOUR EDITS\n" +
-    current.analysis.suggestions
-      .map(
-        (s) =>
-          `${s.title}\nOriginal: ${s.before}\nEdit: ${current.edits[s.id] || s.after}\nStatus: ${current.applied.includes(s.id) ? "Kept" : "Not kept"}`,
-      )
-      .join("\n\n")
-  );
+ return "RESUME REVIEW SCORE: " + scoreOf(current) + "/100\nText checks, not a hiring prediction. Edit your original document, then upload a revision.\n\n" + current.analysis.suggestions.map(s => s.title + "\nEvidence: " + s.before + "\nExample to adapt: " + s.after + "\nWhy: " + s.why + "\n" + s.note).join("\n\n");
 }
 document.addEventListener("click", (e) => {
   const target = e.target.closest("[data-action]");
@@ -256,29 +209,37 @@ document.addEventListener("click", (e) => {
   const action = target.dataset.action;
   if (action === "new") {
     readSequence++;
+    revisionSource = null;
     draft = { title: "", resume: "", job: "" };
     file = null;
     fileError = "";
     reading = false;
     inputMode = "upload";
     go("#/new");
-  } else if (action === "example") example();
+  } else if (action === "revise") {
+    revisionSource = current;
+    readSequence++;
+    reading = false;
+    draft = { title: current.title, resume: "", job: current.job };
+    file = null; fileError = ""; inputMode = "upload";
+    go("#/new");
+  } else if (action === "example") { revisionSource = null; example(); }
   else if (action === "close-modal") modal.close();
   else if (action === "method")
     openModal(
       "A score you can understand.",
-      `<p>ATS Resume Check compares the text in your resume with the job description using a fixed dictionary of technical and professional terms.</p><h3>Job keywords · 40 points</h3><p>The share of supported job keywords also mentioned in your resume. This checks terms and spelling variants, not how deeply you know a skill. If no supported terms are found, this part is unavailable and contributes zero points.</p><h3>Experience evidence · 30 points</h3><p>Ten points for having bullet points, plus up to twenty for the share with a recognised numeric outcome.</p><h3>Structure and contact · 20 points</h3><p>Six checks: experience, skills, education, email, professional link, and a 150–1,000 word range.</p><h3>Clear writing · 10 points</h3><p>The share of bullets beginning with a recognised action verb. Edits are checked again; keeping an edit does not automatically increase the score.</p><p>This is writing guidance. It does not reproduce an employer’s ATS, judge your qualifications, or predict an interview.</p>`,
+      `<p>ATS Resume Check compares the text in your resume with the job description using a fixed dictionary of technical and professional terms.</p><h3>Job keywords · 40 points</h3><p>The share of supported job keywords also mentioned in your resume. This checks terms and spelling variants, not how deeply you know a skill. If no supported terms are found, this part is unavailable and contributes zero points.</p><h3>Experience evidence · 30 points</h3><p>Ten points for having bullet points, plus up to twenty for the share with a recognised numeric outcome.</p><h3>Structure and contact · 20 points</h3><p>Six checks: experience, skills, education, email, professional link, and a 150–1,000 word range.</p><h3>Clear writing · 10 points</h3><p>The share of bullets beginning with a recognised action verb. Only submitted resume text is scored. Upload your revised document to run the checks again.</p><p>This is writing guidance. It does not reproduce an employer’s ATS, judge your qualifications, or predict an interview.</p>`,
     );
   else if (action === "privacy")
     openModal(
       "Your resume stays with you.",
-      `<p>PDF, Word, and text files are read locally. Your extracted resume, job description, and edits are saved in this browser when you create a review. They are not sent to a server.</p><p>Only the most recent twelve reviews are kept. Anyone using this browser profile may be able to view them. Export what you need and clear the workspace when you’re done.</p><p>No AI, analytics, payment service, or account sign-in is connected.</p>`,
+      `<p>PDF, Word, and text files are read locally. Your extracted resume, job description, and review suggestions are saved in this browser when you create a review. They are not sent to a server.</p><p>Only the most recent twelve reviews are kept. Anyone using this browser profile may be able to view them. Export what you need and clear the workspace when you’re done.</p><p>No AI, analytics, payment service, or account sign-in is connected.</p>`,
       `<div class="modal-actions">${button("Clear saved reviews", "clear-confirm", "danger", "")}${button("Done", "close-modal", "secondary", "")}</div>`,
     );
   else if (action === "clear-confirm")
     openModal(
       "Clear saved reviews?",
-      `<p>This removes the resumes, job descriptions, and edits saved by ATS Resume Check in this browser. Export anything you want to keep first.</p>`,
+      `<p>This removes the resumes, job descriptions, and review suggestions saved by ATS Resume Check in this browser. Export anything you want to keep first.</p>`,
       `<div class="modal-actions">${button("Cancel", "close-modal", "secondary", "")}${button("Clear reviews", "clear", "danger", "")}</div>`,
     );
   else if (action === "clear") {
@@ -337,57 +298,21 @@ document.addEventListener("click", (e) => {
   } else if (action === "compare") go("#/compare/" + current.id);
   else if (action === "export")
     download("ats-resume-check-report.txt", reportText());
-  else if (action === "export-resume")
-    download("ats-resume-check-edited-resume.txt", editedResume(current));
   else if (action === "view-resume")
     openModal(
       "Extracted resume text",
       `<pre class="sample-pre">${esc(current.resume)}</pre>`,
     );
-  else if (action.startsWith("save-edit-")) {
-    const id = action.slice(10),
-      text = document.querySelector("#edit-wording").value.trim();
-    if (!text) {
-      document.querySelector("#edit-error").textContent =
-        "Add some wording before saving.";
+  else if (/^(copy|dismiss|restore)-/.test(action)) {
+    const verb = action.split("-")[0], id = action.slice(verb.length+1);
+    const suggestion = current?.analysis.suggestions.find(s => s.id === id);
+    if (!suggestion) return;
+    if (verb === "copy") {
+      navigator.clipboard.writeText(suggestion.after).then(() => toast("Copied. Adapt this in your original document."), () => openModal("Copy this example", `<textarea readonly rows="5">${esc(suggestion.after)}</textarea>`));
       return;
     }
-    current.edits[id] = text;
-    current.applied = [...new Set([...current.applied, id])];
-    persist();
-    modal.close();
-    render();
-    toast("Your wording is saved.");
-  } else if (/^(keep|undo|edit|why|dismiss|restore)-/.test(action)) {
-    const verb = action.split("-")[0],
-      id = action.slice(verb.length + 1),
-      s = current?.analysis.suggestions.find((s) => s.id === id);
-    if (!s) return;
-    if (verb === "why")
-      openModal(
-        "Why this matters",
-        `<p>${esc(s.why)}</p><p>${esc(s.note)}</p>`,
-      );
-    else if (verb === "edit")
-      openModal(
-        "Make it your own.",
-        `<label class="field-label" for="edit-wording">Resume bullet</label><textarea id="edit-wording" rows="5" maxlength="1000">${esc(current.edits[id] || s.after)}</textarea><p class="input-hint">${esc(s.note)}</p><p id="edit-error" class="form-error" role="alert"></p>`,
-        `<div class="modal-actions">${button("Cancel", "close-modal", "text", "")}${button("Save and keep edit", "save-edit-" + id, "primary", "check")}</div>`,
-      );
-    else {
-      if (verb === "keep") {
-        current.applied = [...new Set([...current.applied, id])];
-        toast("Edit kept. Your comparison is updated.");
-      }
-      if (verb === "undo")
-        current.applied = current.applied.filter((x) => x !== id);
-      if (verb === "dismiss")
-        current.dismissed = [...new Set([...current.dismissed, id])];
-      if (verb === "restore")
-        current.dismissed = current.dismissed.filter((x) => x !== id);
-      persist();
-      render();
-    }
+    current.dismissed = verb === "dismiss" ? [...new Set([...current.dismissed,id])] : current.dismissed.filter(x=>x!==id);
+    persist(); render();
   }
 });
 document.addEventListener("input", (e) => {

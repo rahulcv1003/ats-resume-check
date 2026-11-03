@@ -8,8 +8,8 @@ export const PLANS = [
     features: [
       "Resume and job keyword comparison",
       "Clear structure and contact checks",
-      "Edit, compare, and export your text",
-      "Private workspace on this browser",
+      "Copy suggestions and export your report",
+      "Re-upload your revision and compare",
     ],
     cta: "Check my resume",
     href: "/#/new",

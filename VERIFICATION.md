@@ -23,3 +23,8 @@
 - Earlier fixed-score browser records are preserved under the old key, separate from active reviews.
 
 Limits: OCR, semantic skill assessment, employer ATS validation, paid checkout, human-review fulfilment, public search indexing, and full blog articles are not implemented. The app explains relevant limits without development-status banners.
+
+
+## Suggestions workflow — 3 November 2026
+
+Passed `npm run check` and `git diff --check`. Headless Chromium verified original review creation, removal of Keep this edit, TXT revision upload and extraction, read-only retained job description, comparison with numeric outcome changes, persistence after refresh, and no horizontal overflow at 390px. No browser page errors occurred. PDF and DOCX reader implementations were unchanged; those formats were not rerun in this verification.

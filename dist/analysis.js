@@ -187,17 +187,14 @@ export function analyze(resume, job) {
       detail:
         "This line describes involvement. Explain the part you personally owned.",
       before,
-      after: before.replace(
-        /^(worked on|worked with|helped|responsible for|involved in|assisted)\s*/i,
-        "Contributed to ",
-      ),
+      after: "[Describe your own action] on [project or service] using [relevant tools], resulting in [verified outcome].",
       why: "A specific responsibility is easier to assess than a broad description of involvement.",
       note: "Edit the wording to describe your own responsibility. Do not add work you did not do.",
     });
   }
   const unmeasured =
     bullets.find((x) => !quantified.includes(x) && !vague.includes(x)) ||
-    bullets[0];
+    null;
   if (unmeasured) {
     const before = unmeasured.replace(/^[•*\-]\s*/, "");
     suggestions.push({
@@ -209,7 +206,7 @@ export function analyze(resume, job) {
       before,
       after: before + " Result: [add a verified outcome].",
       why: "The outcome gives the reader evidence of your contribution. Metrics are useful only when you can support them.",
-      note: "Replace the bracketed text with a real result, or leave the original wording. Keeping an unfinished prompt will not improve your score.",
+      note: "Replace the bracketed text with a real result in your original document. Leave the original wording if you cannot support an outcome.",
     });
   }
   return {
@@ -224,13 +221,21 @@ export function analyze(resume, job) {
     coverageAvailable: terms.length > 0,
   };
 }
-export function editedResume(r) {
-  let text = r.resume;
-  for (const s of r.analysis.suggestions)
-    if (r.applied.includes(s.id))
-      text = text.replace(s.before, r.edits?.[s.id] || s.after);
-  return text;
-}
 export function reviewAnalysis(r) {
-  return analyze(editedResume(r), r.job);
+  return analyze(r.resume, r.job);
+}
+
+export function compareReviews(previous, revised) {
+  const before = analyze(previous.resume, previous.job), after = analyze(revised.resume, previous.job), changes = [];
+  for (const check of after.checks) {
+    const old = before.checks.find(c => c.title === check.title);
+    if (old.ok !== check.ok) changes.push((check.ok ? "Now detected: " : "No longer detected: ") + check.title);
+  }
+  for (const match of after.matches) {
+    const old = before.matches.find(m => m.term === match.term);
+    if (old.found !== match.found) changes.push((match.found ? "Now mentioned: " : "No longer mentioned: ") + match.term);
+  }
+  if (before.quantified !== after.quantified) changes.push("Bullets with numeric outcomes: " + before.quantified + " → " + after.quantified);
+  for (const suggestion of before.suggestions) if (!after.suggestions.some(s => s.id === suggestion.id)) changes.push("No longer flagged: " + suggestion.title);
+  return { before: before.score, after: after.score, changes };
 }
