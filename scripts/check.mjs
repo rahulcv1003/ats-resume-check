@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 import { analyze, containsTerm, reviewAnalysis, compareReviews } from "../dist/analysis.js";
-import { SAMPLE_RESUME, SAMPLE_JOB } from "../dist/data.js";
+import { SAMPLE_RESUME, SAMPLE_JOB, SAMPLE_REVISED } from "../dist/data.js";
 import { esc } from "../dist/ui.js";
 import { BRAND } from "../dist/brand.js";
 import { readReports, clearReports } from "../dist/store.js";
@@ -111,3 +111,13 @@ const delta = compareReviews(report, revised);
 assert(delta.after > delta.before, "An uploaded revision with numeric evidence changes measured checks");
 assert(delta.changes.some(x => x.includes("numeric outcomes")));
 assert.equal(compareReviews(report, report).changes.length, 0);
+
+const demoComparison = compareReviews({resume:SAMPLE_RESUME,job:SAMPLE_JOB},{resume:SAMPLE_REVISED});
+assert(demoComparison.after > demoComparison.before);
+assert.equal(demoComparison.reviewUpload, false);
+assert.equal(demoComparison.lost.length, 0);
+assert(demoComparison.writing.length > 0);
+const wrongDocument = compareReviews({resume:SAMPLE_RESUME,job:SAMPLE_JOB},{resume:"Field mapping reference. Excel payload fields and notes. branchCode, status, customerCode."});
+assert.equal(wrongDocument.reviewUpload, true);
+assert.equal(wrongDocument.writing.length, 0, "An unrelated upload must not be called better writing");
+assert(wrongDocument.lost.includes("Experience section"));

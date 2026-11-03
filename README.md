@@ -69,3 +69,7 @@ The GitHub workflow runs checks; it does not deploy or charge anyone. The curren
 ## Suggestions and revision uploads
 
 The product provides suggestions; it never edits an uploaded PDF or Word file. Users copy examples, replace placeholders with verified details in their original document, and upload a revised resume. Each revision retains the previous resume text and the same job description for comparison, even if the earlier workspace card is later evicted. Scores use only submitted resume text. Previous in-app draft edits do not affect scores. Comparison shows keyword and section changes, numeric outcome counts, and writing flags no longer detected. Processing and storage remain local to the browser; no AI service, payment collection, or account is required.
+
+## Try the full example
+
+Open `http://127.0.0.1:4173/#/demo` or choose **Try the full example** on the homepage. Review the prefilled fictional resume and job, submit for suggestions, choose **Try the example revision**, then **Use the revised example resume**. Submit it and choose **Compare versions**. Original resume, revised resume, and job description are downloadable as TXT files throughout the example journey. All example metrics are fictional.

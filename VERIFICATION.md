@@ -28,3 +28,8 @@ Limits: OCR, semantic skill assessment, employer ATS validation, paid checkout, 
 ## Suggestions workflow — 3 November 2026
 
 Passed `npm run check` and `git diff --check`. Headless Chromium verified original review creation, removal of Keep this edit, TXT revision upload and extraction, read-only retained job description, comparison with numeric outcome changes, persistence after refresh, and no horizontal overflow at 390px. No browser page errors occurred. PDF and DOCX reader implementations were unchanged; those formats were not rerun in this verification.
+
+
+## Comparison layout and guided example — 3 November 2026
+
+Headless Chromium passed the complete homepage-to-comparison example journey, revised sample values, locked job description, revised TXT download, persistence on refresh, and 390px horizontal overflow check with no page errors. Desktop (1440px) and mobile (390px) screenshots were visually inspected. Regression checks cover sample improvement, retention of original sections and keywords, and preventing unrelated documents from receiving writing-improvement claims.

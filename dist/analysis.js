@@ -226,16 +226,23 @@ export function reviewAnalysis(r) {
 }
 
 export function compareReviews(previous, revised) {
-  const before = analyze(previous.resume, previous.job), after = analyze(revised.resume, previous.job), changes = [];
+  const before = analyze(previous.resume, previous.job), after = analyze(revised.resume, previous.job);
+  const added = [], lost = [], writing = [];
   for (const check of after.checks) {
     const old = before.checks.find(c => c.title === check.title);
-    if (old.ok !== check.ok) changes.push((check.ok ? "Now detected: " : "No longer detected: ") + check.title);
+    if (old.ok !== check.ok) (check.ok ? added : lost).push(check.title);
   }
   for (const match of after.matches) {
     const old = before.matches.find(m => m.term === match.term);
-    if (old.found !== match.found) changes.push((match.found ? "Now mentioned: " : "No longer mentioned: ") + match.term);
+    if (old.found !== match.found) (match.found ? added : lost).push(match.term);
   }
+  const resumeSignals = after.checks.slice(0, 3).filter(c => c.ok).length;
+  const reviewUpload = resumeSignals < 2 && before.checks.slice(0, 3).filter(c => c.ok).length >= 2;
+  if (!reviewUpload && after.bulletCount >= before.bulletCount) {
+    for (const suggestion of before.suggestions) if (!after.suggestions.some(s => s.id === suggestion.id)) writing.push(suggestion.title);
+  }
+  const changes = [...added.map(x => "Now detected: " + x), ...lost.map(x => "No longer detected: " + x)];
   if (before.quantified !== after.quantified) changes.push("Bullets with numeric outcomes: " + before.quantified + " → " + after.quantified);
-  for (const suggestion of before.suggestions) if (!after.suggestions.some(s => s.id === suggestion.id)) changes.push("No longer flagged: " + suggestion.title);
-  return { before: before.score, after: after.score, changes };
+  changes.push(...writing.map(x => "No longer flagged: " + x));
+  return { before: before.score, after: after.score, added, lost, writing, reviewUpload, beforeAnalysis: before, afterAnalysis: after, changes };
 }
