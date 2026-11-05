@@ -139,3 +139,10 @@ for (const route of ["", "pricing/", "blog/", "strategy/"]) {
   const html = await fs.readFile(new URL("../dist/"+route+"index.html", import.meta.url), "utf8");
   assert(html.includes('class="strategy-footer-link" href="/strategy/"'));
 }
+
+const pitchModule = await import("../dist/strategy.js");
+const pitchHtml = pitchModule.strategy();
+const notes = pitchHtml.match(/<div class="strategy-page[\s\S]*?<\/main>/)[0];
+assert(!/<p[ >]/.test(notes), "Pitch notes should use bullets rather than paragraphs");
+assert.equal((notes.match(/class="pitch-diagram"/g) || []).length, 8);
+assert(notes.includes("₹2,994"));

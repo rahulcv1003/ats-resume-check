@@ -38,3 +38,8 @@ Headless Chromium passed the complete homepage-to-comparison example journey, re
 ## Product strategy page — 5 November 2026
 
 Passed the build and existing checks. Added generated-page checks for eleven sections, matching chapter anchors, footer links on each public route, and noindex metadata. In the in-app browser, verified the homepage footer route, the rendered case study, competitor chapter navigation, and desktop width at 1440px. At 390px, verified no page-level horizontal overflow and a single-column SWOT layout. Wide tables scroll within their containers. Restored the browser viewport after checking. No interviews, conversions, or revenue were fabricated; competitor facts link to public pages reviewed in this session.
+
+
+## Product pitch notes — 5 November 2026
+
+Reworked strategy content into bullets with no paragraph elements inside the page. Browser checks confirmed eleven sections, eight diagrams, seven expandable questions, working chapter jumps, and no page-level overflow at 1440px and 390px. Mobile flowcharts stack vertically. Checked expandable answers and restored the browser viewport. Numerical scenarios are assumptions rather than traction. Funnel, revenue, and capacity arithmetic was reviewed.
