@@ -73,3 +73,7 @@ The product provides suggestions; it never edits an uploaded PDF or Word file. U
 ## Try the full example
 
 Open `http://127.0.0.1:4173/#/demo` or choose **Try the full example** on the homepage. Review the prefilled fictional resume and job, submit for suggestions, choose **Try the example revision**, then **Use the revised example resume**. Submit it and choose **Compare versions**. Original resume, revised resume, and job description are downloadable as TXT files throughout the example journey. All example metrics are fictional.
+
+## Product strategy case study
+
+The small **Product strategy** footer link opens `/strategy/`. The page covers problem definition, target users, proposed research, market opportunity, competitors, SWOT, differentiation, the user journey, MVP priorities, business model, and acquisition. Public competitor sources are linked inline and dated 5 November 2026. Research plans, conversion scenarios, and unit economics are labelled assumptions. The page is publicly reachable when hosted, but marked noindex because it is a working planning document. Edit `dist/strategy-content.js` for the content and `dist/strategy.js` for its layout, then run `npm run build`.

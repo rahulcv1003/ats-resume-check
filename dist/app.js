@@ -8,6 +8,7 @@ import {
   postCards,
   PAGE_META,
 } from "./marketing.js";
+import { strategy } from "./strategy.js";
 import { POSTS } from "./market.js";
 import { readReports, saveReport, clearReports, scoreOf } from "./store.js";
 import { analyze, reviewAnalysis, compareReviews } from "./analysis.js";
@@ -103,7 +104,9 @@ function render() {
     path = location.pathname;
   if (hash.startsWith("#/review/") || hash.startsWith("#/compare/"))
     current = readReports().find((r) => r.id === hash.split("/")[2]) || null;
-  const page = path.startsWith("/pricing")
+  const page = path.startsWith("/strategy")
+    ? "strategy"
+    : path.startsWith("/pricing")
     ? "pricing"
     : path.startsWith("/blog")
       ? "blog"
@@ -117,7 +120,9 @@ function render() {
           ? report()
           : hash.startsWith("#/compare/")
             ? comparison()
-            : page === "pricing"
+            : page === "strategy"
+              ? strategy()
+              : page === "pricing"
               ? pricing()
               : page === "blog"
                 ? blog()
@@ -136,6 +141,7 @@ function render() {
   if (robots)
     robots.content = hash.startsWith("#/")
       ? "noindex, nofollow"
+      : page === "strategy" ? "noindex, follow"
       : "index, follow";
   wireDrop();
 }
@@ -436,6 +442,7 @@ modal.addEventListener("click", (e) => {
   }
 });
 window.addEventListener("hashchange", () => {
+  if (location.pathname.startsWith("/strategy") && !location.hash.startsWith("#/")) return;
   render();
   window.scrollTo(0, 0);
   document.querySelector("#main")?.focus({ preventScroll: true });

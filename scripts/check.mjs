@@ -127,3 +127,15 @@ assert.match(versionedHome, /src="\/app\.js\?v=[a-f0-9]{12}"/);
 assert.match(versionedHome, /href="\/product\.css\?v=[a-f0-9]{12}"/);
 const moduleMap = JSON.parse(versionedHome.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);
 assert.match(moduleMap.imports["/analysis.js"], /^\/analysis\.js\?v=[a-f0-9]{12}$/);
+
+const strategyHtml = await fs.readFile(new URL("../dist/strategy/index.html", import.meta.url), "utf8");
+assert.equal((strategyHtml.match(/class="strategy-section"/g) || []).length, 11);
+assert(strategyHtml.includes('name="robots" content="noindex, follow"'));
+for (const id of ["problem","users","research","market","competitors","swot","difference","journey","scope","business","acquisition"]) {
+  assert(strategyHtml.includes('id="'+id+'"'));
+  assert(strategyHtml.includes('href="#'+id+'"'));
+}
+for (const route of ["", "pricing/", "blog/", "strategy/"]) {
+  const html = await fs.readFile(new URL("../dist/"+route+"index.html", import.meta.url), "utf8");
+  assert(html.includes('class="strategy-footer-link" href="/strategy/"'));
+}

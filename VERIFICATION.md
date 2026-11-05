@@ -33,3 +33,8 @@ Passed `npm run check` and `git diff --check`. Headless Chromium verified origin
 ## Comparison layout and guided example — 3 November 2026
 
 Headless Chromium passed the complete homepage-to-comparison example journey, revised sample values, locked job description, revised TXT download, persistence on refresh, and 390px horizontal overflow check with no page errors. Desktop (1440px) and mobile (390px) screenshots were visually inspected. Regression checks cover sample improvement, retention of original sections and keywords, and preventing unrelated documents from receiving writing-improvement claims.
+
+
+## Product strategy page — 5 November 2026
+
+Passed the build and existing checks. Added generated-page checks for eleven sections, matching chapter anchors, footer links on each public route, and noindex metadata. In the in-app browser, verified the homepage footer route, the rendered case study, competitor chapter navigation, and desktop width at 1440px. At 390px, verified no page-level horizontal overflow and a single-column SWOT layout. Wide tables scroll within their containers. Restored the browser viewport after checking. No interviews, conversions, or revenue were fabricated; competitor facts link to public pages reviewed in this session.

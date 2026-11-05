@@ -5,7 +5,7 @@ export function header(active = "home") {
   return `<header class="site-header"><div class="header-inner">${logo()}<nav aria-label="Main navigation"><a href="/" ${active === "home" ? 'class="active"' : ""}>Overview</a><a href="/pricing/" ${active === "pricing" ? 'class="active"' : ""}>Pricing</a><a href="/blog/" ${active === "blog" ? 'class="active"' : ""}>Blog</a></nav><div class="header-right"><a href="/#/workspace" class="workspace-link">My workspace</a><a class="button primary nav-cta" href="/#/new">Check my resume ${icon("arrow")}</a></div></div></header>`;
 }
 export function footer() {
-  return `<footer class="product-footer container"><div class="footer-brand">${logo()}<p>A clearer next step.<br>For the work you want to do next.</p></div><div><span>PRODUCT</span><a href="/#/new">Resume check</a><a href="/#/workspace">Your workspace</a><a href="/pricing/">Pricing</a></div><div><span>READ & LEARN</span><a href="/blog/">The career notebook</a><button data-action="method">How scoring works</button><button data-action="privacy">Privacy & storage</button></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ATS Resume Check</span><span>Made for careers in India.</span><span>English · INR ₹</span></div></footer>`;
+  return `<footer class="product-footer container"><div class="footer-brand">${logo()}<p>A clearer next step.<br>For the work you want to do next.</p></div><div><span>PRODUCT</span><a href="/#/new">Resume check</a><a href="/#/workspace">Your workspace</a><a href="/pricing/">Pricing</a></div><div><span>READ & LEARN</span><a href="/blog/">The career notebook</a><button data-action="method">How scoring works</button><button data-action="privacy">Privacy & storage</button></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ATS Resume Check</span><span>Made for careers in India.</span><span>English · INR ₹</span><a class="strategy-footer-link" href="/strategy/">Product strategy ↗</a></div></footer>`;
 }
 function articleArt(type) {
   return `<div class="article-art art-${type}" aria-hidden="true"><div class="editorial-sheet"><span class="art-kicker">THE CAREER NOTEBOOK</span>${type === "code" ? '<span class="code-glyph">{ }</span>' : type === "metrics" ? '<span class="art-value">The work.<br>The impact.</span>' : type === "timeline" ? '<div class="art-years"><span>2021</span><i></i><span>2026</span></div>' : type === "calendar" ? '<span class="calendar-label">YOUR NEXT<br><strong>MOVE.</strong></span>' : type === "data" ? '<div class="art-chart"><i></i><i></i><i></i><i></i><i></i></div>' : '<span class="art-value">Aarya<br>Sharma</span><div class="art-lines"><i></i><i></i><i></i></div>'}<span class="art-end">ATS RESUME CHECK / NOTES</span></div></div>`;
@@ -45,6 +45,7 @@ export function blog() {
   );
 }
 export const PAGE_META = {
+  strategy: { title: "Product Strategy | ATS Resume Check", description: "Working case study: the problem, target users, competitor research, SWOT, differentiation, MVP scope, pricing, and acquisition decisions behind ATS Resume Check." },
   home: {
     title: BRAND.homeTitle,
     description:

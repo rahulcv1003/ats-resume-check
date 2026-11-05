@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { home, pricing, blog, PAGE_META } from "../dist/marketing.js";
 import { esc } from "../dist/ui.js";
+import { strategy } from "../dist/strategy.js";
 import { BRAND } from "../dist/brand.js";
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 const origin = process.env.SITE_URL?.replace(/\/$/, "");
@@ -18,6 +19,7 @@ const pages = [
   ["home", "/", home],
   ["pricing", "/pricing/", pricing],
   ["blog", "/blog/", blog],
+  ["strategy", "/strategy/", strategy],
 ];
 for (const [key, url, render] of pages) {
   const meta = PAGE_META[key],
@@ -41,7 +43,7 @@ for (const [key, url, render] of pages) {
   };
   await fs.writeFile(
     target,
-    `<!doctype html><html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f4"><title>${esc(meta.title)}</title><meta name="description" content="${esc(meta.description)}"><meta name="robots" content="index, follow"><meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="ATS Resume Check"><meta property="og:title" content="${esc(meta.title)}"><meta property="og:description" content="${esc(meta.description)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(meta.title)}"><meta name="twitter:description" content="${esc(meta.description)}">${canonical}<link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="stylesheet" href="${assetUrl("styles.css")}"><link rel="stylesheet" href="${assetUrl("product.css")}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head><body><a class="skip-link" href="#main">Skip to content</a><div id="app">${render()}</div><noscript><p class="no-js">Reading is available without JavaScript. Enable JavaScript to check a resume or filter topics.</p></noscript><div id="toast" role="status" aria-live="polite"></div><dialog id="modal" aria-labelledby="modal-title"></dialog><script type="importmap">${importMap}</script><script type="module" src="${assetUrl("app.js")}"></script></body></html>`,
+    `<!doctype html><html lang="en-IN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f7f4"><title>${esc(meta.title)}</title><meta name="description" content="${esc(meta.description)}"><meta name="robots" content="${key === "strategy" ? "noindex, follow" : "index, follow"}"><meta property="og:type" content="website"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="ATS Resume Check"><meta property="og:title" content="${esc(meta.title)}"><meta property="og:description" content="${esc(meta.description)}"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(meta.title)}"><meta name="twitter:description" content="${esc(meta.description)}">${canonical}<link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="stylesheet" href="${assetUrl("styles.css")}"><link rel="stylesheet" href="${assetUrl("product.css")}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head><body><a class="skip-link" href="#main">Skip to content</a><div id="app">${render()}</div><noscript><p class="no-js">Reading is available without JavaScript. Enable JavaScript to check a resume or filter topics.</p></noscript><div id="toast" role="status" aria-live="polite"></div><dialog id="modal" aria-labelledby="modal-title"></dialog><script type="importmap">${importMap}</script><script type="module" src="${assetUrl("app.js")}"></script></body></html>`,
   );
 }
 await fs.writeFile(
@@ -56,7 +58,7 @@ if (origin)
   );
 else await fs.rm(path.join(root, "sitemap.xml"), { force: true });
 console.log(
-  "Built home, pricing, blog, metadata, structured data, and robots.txt." +
+  "Built home, pricing, blog, strategy, metadata, structured data, and robots.txt." +
     (origin
       ? " Canonicals and sitemap included."
       : " Set SITE_URL when a public domain is selected to include canonicals and a sitemap."),
