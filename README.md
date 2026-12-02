@@ -1,6 +1,6 @@
 # ATS Resume Check
 
-A local resume review workspace for Indian tech professionals making their next career move.
+A browser-based prototype for comparing a resume with a job description and seeing which changes carry through to the next revision. Built for Indian tech professionals reviewing their own resumes.
 
 Compare a resume with a job description, review the keywords and basic writing checks, edit your original document, upload the revision, and see the difference. Files are read on your device. No ChatGPT sign-in, AI service, database, or API key is required.
 
