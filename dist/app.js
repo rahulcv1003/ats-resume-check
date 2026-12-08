@@ -1,3 +1,4 @@
+import { basePath } from "./paths.js";
 import { SAMPLE_RESUME, SAMPLE_JOB, SAMPLE_REVISED } from "./data.js";
 import { esc, icon, ring, pill, button } from "./ui.js";
 import {
@@ -38,7 +39,7 @@ function toast(text) {
   toastTimer = setTimeout(() => el.classList.remove("visible"), 3200);
 }
 function go(path) {
-  if (location.pathname !== "/") location.href = "/" + path;
+  if (location.pathname !== basePath) location.href = basePath + path;
   else if (location.hash === path) render();
   else location.hash = path;
 }
@@ -101,7 +102,7 @@ function render() {
   if (busy) return;
   if (location.hash === "#/demo") { example(); return; }
   const hash = location.hash,
-    path = location.pathname;
+    path = "/" + location.pathname.slice(basePath.length);
   if (hash.startsWith("#/review/") || hash.startsWith("#/compare/"))
     current = readReports().find((r) => r.id === hash.split("/")[2]) || null;
   const page = path.startsWith("/strategy")
@@ -442,7 +443,7 @@ modal.addEventListener("click", (e) => {
   }
 });
 window.addEventListener("hashchange", () => {
-  if (location.pathname.startsWith("/strategy") && !location.hash.startsWith("#/")) return;
+  if (location.pathname.slice(basePath.length).startsWith("strategy") && !location.hash.startsWith("#/")) return;
   render();
   window.scrollTo(0, 0);
   document.querySelector("#main")?.focus({ preventScroll: true });

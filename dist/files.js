@@ -4,7 +4,7 @@ export async function extractText(file) {
   if (/\.docx$/i.test(file.name)) {
     mammothPromise ||= new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = "/vendor/mammoth.browser.min.js";
+      s.src = new URL("./vendor/mammoth.browser.min.js", import.meta.url).href;
       s.onload = () => resolve(window.mammoth);
       s.onerror = () =>
         reject(
@@ -21,8 +21,8 @@ export async function extractText(file) {
     ).value;
   }
   if (/\.pdf$/i.test(file.name)) {
-    const pdfjs = await import("/vendor/pdf.mjs");
-    pdfjs.GlobalWorkerOptions.workerSrc = "/vendor/pdf.worker.mjs";
+    const pdfjs = await import(new URL("./vendor/pdf.mjs", import.meta.url).href);
+    pdfjs.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.mjs", import.meta.url).href;
     const loadingTask = pdfjs.getDocument({
       data: new Uint8Array(await file.arrayBuffer()),
       isEvalSupported: false,

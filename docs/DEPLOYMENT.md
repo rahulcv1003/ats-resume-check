@@ -1,47 +1,48 @@
-# Static hosting and SEO
+# Hosting and local access
 
-The site currently runs locally. Pushing source to GitHub does not publish it, change repository visibility, or enable paid services. No deployment workflow is configured.
+## Public site
 
-## Prepare a public build
+GitHub Pages is configured at **https://rahulcv1003.github.io/ats-resume-check/**.
 
-Choose a domain you control, then build with its HTTPS origin. The examples below use a documentation-only domain; replace it with your actual origin.
+The `Publish GitHub Pages` workflow checks the application, builds it for the repository subpath, uploads only `dist/`, and deploys it. A push to `main` starts a fresh deployment; it can also be run manually from GitHub Actions. The repository is public, as approved on 8 December 2026. Git history and source are therefore publicly accessible.
 
-PowerShell:
+The deploy job uses the `github-pages` environment and the standard GitHub Pages token permissions. It does not require a personal access token or a separate hosting account.
+
+## Local site
+
+Run `npm start` and open http://127.0.0.1:4173/. The server must stay running. Closing it or restarting the computer stops that address. On Windows, `Start ATS Resume Check.cmd` starts the local server if necessary. The public URL works independently of this computer.
+
+## Build paths
+
+Local output defaults to `/`. For a project site:
 
 ```powershell
-$env:SITE_URL = 'https://your-domain.example'
+$env:BASE_PATH = '/ats-resume-check/'
+$env:SITE_URL = 'https://rahulcv1003.github.io/ats-resume-check'
 npm run build
 ```
 
-macOS/Linux:
+To return to a local build:
 
-```sh
-SITE_URL=https://your-domain.example npm run build
+```powershell
+Remove-Item Env:BASE_PATH -ErrorAction SilentlyContinue
+Remove-Item Env:SITE_URL -ErrorAction SilentlyContinue
+npm run build
 ```
 
-Publish the **contents of `dist/`** to a static host at that origin's root. Serve `.js` and `.mjs` as JavaScript, SVG as `image/svg+xml`, and HTML as UTF-8. Preserve `vendor/`, `assets/`, and nested page directories.
+`dist/paths.js` resolves runtime navigation from the module location. The page generator prefixes assets, import maps, rendered links, canonical URLs and sitemap entries. PDF, Word and worker files resolve relative to their module. `npm run check` verifies both root and repository-path output and restores the local build.
 
-Do not publish `node_modules`, `.git`, local environment files, or development fixtures. The included Node.js server is for local development, not production hosting.
+## Pages
 
-## Routes
+- Site root: overview and browser review workspace.
+- `pricing/`: proposed offers; no checkout.
+- `blog/`: upcoming topics.
+- `strategy/`: product planning notes, marked noindex; publicly reachable.
 
-- `/`: product overview
-- `/pricing/`: INR plans and availability
-- `/blog/`: upcoming career topics
-- `/#/workspace`, `/#/new`, `/#/review/<id>`, `/#/compare/<id>`: local browser workspace
+The deployed site still processes resumes on the device. Saved reviews belong to a browser origin: localhost reviews do not automatically appear on the GitHub Pages address. Accounts and cloud synchronisation are not implemented.
 
-The app uses root-relative asset paths. A repository-subpath deployment such as `/ats-resume-check/` needs asset and route changes; it is not supported by the current output without those changes. A custom domain/root deployment does not have that issue.
+## Deployment troubleshooting
 
-## Before indexing
+Check the latest `Publish GitHub Pages` run in Actions. The build must succeed before the deploy job can publish. Repository Settings → Pages must use GitHub Actions as the source. A failed deployment leaves the last successful deployment in place. Do not commit real resumes, local credentials, or development fixtures into the site output.
 
-Confirm the public origin, canonical URLs, generated sitemap, robots file, social metadata, and rendered HTML. Add the domain to the search engine's site-verification service and check representative URLs. Localhost cannot be publicly indexed.
-
-The blog currently has upcoming-topic cards, not articles. Publish useful original articles before expecting organic traffic. Add article routes, author information, publication dates, and Article schema only when those articles exist.
-
-## Regenerating for local use
-
-Unset `SITE_URL` and run `npm run build` to return to a build without domain-specific canonicals. The build removes an obsolete generated sitemap when no public origin is supplied.
-
-## Paid services
-
-Checkout, payment processing, review credits, reviewer fulfilment, account access, and cross-device persistence are not implemented. Enabling purchases needs that work and a tested fulfilment flow; editing pricing copy alone does not enable a paid service.
+The blog has upcoming topics, not published articles. Payments, credits and expert-review fulfilment remain unimplemented.

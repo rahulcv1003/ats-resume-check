@@ -1,3 +1,4 @@
+import { localUrls } from "./paths.js";
 import { logo, icon, button, pill } from "./ui.js";
 import { POSTS, PLANS, AUDIENCE } from "./market.js";
 import { BRAND } from "./brand.js";
@@ -11,7 +12,7 @@ function articleArt(type) {
   return `<div class="article-art art-${type}" aria-hidden="true"><div class="editorial-sheet"><span class="art-kicker">THE CAREER NOTEBOOK</span>${type === "code" ? '<span class="code-glyph">{ }</span>' : type === "metrics" ? '<span class="art-value">The work.<br>The impact.</span>' : type === "timeline" ? '<div class="art-years"><span>2021</span><i></i><span>2026</span></div>' : type === "calendar" ? '<span class="calendar-label">YOUR NEXT<br><strong>MOVE.</strong></span>' : type === "data" ? '<div class="art-chart"><i></i><i></i><i></i><i></i><i></i></div>' : '<span class="art-value">Aarya<br>Sharma</span><div class="art-lines"><i></i><i></i><i></i></div>'}<span class="art-end">ATS RESUME CHECK / NOTES</span></div></div>`;
 }
 export function shell(content, active = "home") {
-  return `${header(active)}<main id="main" tabindex="-1">${content}</main>${footer()}`;
+  return localUrls(`${header(active)}<main id="main" tabindex="-1">${content}</main>${footer()}`);
 }
 export function postCards(posts = POSTS.slice(0, 3)) {
   return posts

@@ -6,6 +6,12 @@ Compare a resume with a job description, review the keywords and basic writing c
 
 ![ATS Resume Check homepage](docs/assets/homepage.png)
 
+## Open the hosted site
+
+[Use ATS Resume Check](https://rahulcv1003.github.io/ats-resume-check/) · [Product strategy](https://rahulcv1003.github.io/ats-resume-check/strategy/)
+
+GitHub Pages deploys on pushes to `main`. The hosted site works without running Node.js on your computer.
+
 ## Run locally
 
 Use Node.js 24, then:
@@ -63,7 +69,7 @@ npm run fixtures  # Create synthetic test documents in ignored work/
 npm run vendor    # Refresh pinned local browser readers and licenses
 ```
 
-The GitHub workflow runs checks; it does not deploy or charge anyone. The current site runs locally. A public domain and real articles are still needed for public search indexing.
+GitHub Actions runs checks and publishes the site to GitHub Pages. No payments are collected. Real articles are still needed before treating the blog as an acquisition channel.
 
 
 ## Suggestions and revision uploads

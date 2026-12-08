@@ -12,7 +12,7 @@
     "vendor": "node scripts/sync-vendor.mjs",
     "fixtures": "node scripts/create-fixtures.mjs",
     "start": "node scripts/server.mjs",
-    "check": "node scripts/build-pages.mjs && node --check dist/app.js && node --check dist/analysis.js && node --check dist/files.js && node scripts/check.mjs"
+    "check": "node scripts/build-pages.mjs && node --check dist/app.js && node --check dist/analysis.js && node --check dist/files.js && node scripts/check.mjs && node scripts/check-pages.mjs"
   },
   "dependencies": {
     "mammoth": "^1.13.0",
