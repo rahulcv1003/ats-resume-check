@@ -1214,3 +1214,31 @@ html:has(.strategy-page) { scroll-behavior: auto; }
 .v3-range .v3-bar-track::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 2px dashed #455f75; }
 .range-key { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #3e5032; margin-bottom: 15px; }
 .range-key span { font-size: 12px; text-align: center; }
+/* Round 4: show scroll help only where needed, align captures and simplify markers. */
+.v3-table .table-cue { display: none; }
+.v3-table[data-overflow="true"] .table-cue { display: block; }
+.table-status { font-size: 12px; color: #415035; padding: 8px 14px; border-bottom: 1px solid #d1dac7; }
+.v3-page .evidence-tag { border: 0; background: transparent; padding: 0 2px; font-size: 10px; line-height: 1; vertical-align: super; }
+.v3-range .v3-bar-track::after { left: var(--base-position,66.6667%); }
+.v3-product-grid { grid-template-columns: 1fr; }
+.v3-product-grid .v3-shot { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(180px,1fr); align-items: start; gap: 20px; padding: 16px; }
+.v3-product-grid .v3-shot figcaption { margin: 0; padding: 6px 0; font-size: 14px; }
+.v3-shot a { min-width: 0; }
+.fictional-research { background: #f3f0e6; border: 2px solid #a78a50; padding: 20px; margin: 26px 0; }
+.fictional-research h3 { margin-top: 0 !important; }
+.competitor-mobile { display: none; }
+@media(max-width:700px) {
+ .competitor-desktop { display: none; }
+ .competitor-mobile { display: grid; gap: 16px; margin: 22px 0; }
+ .competitor-mobile article { background: #fff; padding: 20px; border: 1px solid #bccbb0; border-radius: 6px; }
+ .v3-page .competitor-mobile h3 { margin: 0 0 12px; }
+ .v3-page .competitor-mobile p { margin: 10px 0; font-size: 14px; }
+ .competitor-mobile dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 15px 0 0; }
+ .competitor-mobile dt { font-size: 12px; color: #46513c; }
+ .competitor-mobile dd { margin: 6px 0 0; font-size: 15px; }
+ .v3-product-grid .v3-shot { grid-template-columns: 1fr; gap: 12px; max-width: none; }
+ .v3-product-grid .v3-shot figcaption { padding: 0; }
+ .fictional-research { padding: 14px; }
+}
+.v3-product-grid .v3-shot { grid-template-columns: 1fr; }
+.v3-product-grid .v3-shot figcaption { border-top: 1px solid #d1dac7; padding-top: 14px; }

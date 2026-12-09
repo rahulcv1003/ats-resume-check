@@ -52,3 +52,14 @@ Applied the supplied strategy review to the page: prose-led structure, a single 
 Reproduced five synthetic cases with `npm run strategy:benchmark`; JSON is stored in docs/strategy-benchmark.json. This is product behaviour, not a blind user or competitor benchmark. Interviews, quotes and external hands-on comparisons remain pending.
 
 Browser inspection at 1440px and 390px confirmed visible prose, nine sections, no strategy accordions, loaded screenshot assets, no page overflow, keyboard-focusable table containers with scroll cues, matching navigation labels, and active section highlighting. The pricing page has two offers and its human-review modal keeps bookings closed. Build and root/subpath checks passed.
+
+
+## Strategy v4 — 9 December 2026
+
+Applied the second review: equal ±50% changes for every sensitivity input, ₹84 per-buyer loss as the economic headline, a single dated FX variable, FY2026 workforce forecast with recalculated 14–482 annual-buyer range, direct Rezi service comparison, workflow table with SkillSyncer in both paths, product facts in the hero, and weeks 5–6 for unassisted trials. Removed third-person/process wording and reduced numerical markers to table/figure captions. The first 10 paid offers are explicitly a signal check.
+
+The user requested invented interview notes. Added three fictional rehearsals, prominently labelled as invented and excluded from research counts. No actual participant interviews, quotes, blind judgments or competitor scores are claimed.
+
+Checked live access: Jobscan redirects to sign-up before a scan. Resume Worded accepted one synthetic PDF and a mid-level selection, then required a free account to show results. Enhancv advertises a $16.50/month starting price; checkout requires a free account. No accounts were created or purchases made. Naukri signed-in testing remains pending.
+
+Recaptured screenshots directly at double scale: preview 1249×547, suggestion 1718×853, comparison 2312×338. Product figures now use full-width images with captions below. Desktop (1440px) checks confirmed overflow hints match actual table overflow, navigation and equal chart ranges. Mobile (390px) checks confirmed nine competitor cards, a hidden duplicate desktop table and no page-level overflow. Reset all capture and viewport overrides.

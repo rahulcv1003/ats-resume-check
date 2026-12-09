@@ -46,7 +46,7 @@ export function blog() {
   );
 }
 export const PAGE_META = {
-  strategy: { title: "Product Strategy | ATS Resume Check", description: "Product strategy v3: the working prototype, synthetic checks, alternatives, human-review economics, ranked risks and a 12-week validation plan." },
+  strategy: { title: "Product Strategy | ATS Resume Check", description: "Product strategy v4: the working prototype, synthetic checks, alternatives, human-review economics, ranked risks and a 12-week validation plan." },
   home: {
     title: BRAND.homeTitle,
     description:
