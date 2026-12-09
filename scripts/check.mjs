@@ -143,7 +143,7 @@ for (const route of ["", "pricing/", "blog/", "strategy/"]) {
 const pitchModule = await import("../dist/strategy.js");
 const pitchHtml = pitchModule.strategy();
 const notes = pitchHtml.match(/<div class="strategy-page[\s\S]*?<\/main>/)[0];
-assert(notes.includes('Rahul · Product strategy v4'));
+assert(notes.includes('Arun Rao · illustrative persona · Product strategy v5'));
 assert(!notes.includes('Supporting notes / assumptions'));
 assert(!notes.includes('Top ↑'));
 assert(notes.includes('₹1,499'));
@@ -157,14 +157,17 @@ const pricingHtml=await fs.readFile(new URL("../dist/pricing/index.html",import.
 assert(!pricingHtml.includes("₹499"));
 assert(pricingHtml.includes("₹1,499"));
 
-const {STRATEGY_MODEL: model, revenue: strategyRevenue, equalSensitivity} = await import('../dist/strategy-v3.js');
+const {STRATEGY_MODEL: model, revenue: strategyRevenue, unitContribution, CHANNEL_BUDGETS} = await import('../dist/strategy-v3.js');
 assert.equal(strategyRevenue(),4047.3);
-for (const range of equalSensitivity) {
- assert(Math.abs(range.low-strategyRevenue()*0.5)<0.000001);
- assert(Math.abs(range.high-strategyRevenue()*1.5)<0.000001);
-}
+assert.equal(unitContribution(0.05,40),-51);
+assert.equal(Math.round(unitContribution(0.075,40)),216);
+assert.equal(CHANNEL_BUDGETS.reduce((sum,c)=>sum+c.cash,0),600);
+assert.equal(CHANNEL_BUDGETS.reduce((sum,c)=>sum+c.acquisitionMinutes,0),340);
 assert.equal(Math.round(1500/1.8-(model.price-model.minutes/60*model.hourlyTimeValue)),84);
-assert(notes.includes('Fictional interview examples'));
+assert(notes.includes('Interview guide'));
+assert(!notes.includes('Invented quote'));
+assert(!notes.includes('fictional-research'));
+assert(!notes.includes('v3-range'));
 for (const phrase of ['in this session','in the project record','for Rahul to approve','broken rendering']) assert(!notes.includes(phrase));
 
 for(const name of ['preview','suggestion','comparison']) {
@@ -174,5 +177,5 @@ for(const name of ['preview','suggestion','comparison']) {
  assert(width>=1200, 'High-resolution screenshot required: '+name);
 }
 assert(notes.includes('5.95m'));
-assert(notes.includes('fictional-research'));
+
 assert(notes.includes('weeks 5–6'));

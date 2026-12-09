@@ -63,3 +63,11 @@ The user requested invented interview notes. Added three fictional rehearsals, p
 Checked live access: Jobscan redirects to sign-up before a scan. Resume Worded accepted one synthetic PDF and a mid-level selection, then required a free account to show results. Enhancv advertises a $16.50/month starting price; checkout requires a free account. No accounts were created or purchases made. Naukri signed-in testing remains pending.
 
 Recaptured screenshots directly at double scale: preview 1249×547, suggestion 1718×853, comparison 2312×338. Product figures now use full-width images with captions below. Desktop (1440px) checks confirmed overflow hints match actual table overflow, navigation and equal chart ranges. Mobile (390px) checks confirmed nine competitor cards, a hidden duplicate desktop table and no page-level overflow. Reset all capture and viewport overrides.
+
+## Strategy v5 — 9 December 2026
+
+Applied the third review: removed invented interview quotes in favour of five interview questions with decision-changing answers; replaced the identical sensitivity bars with a break-even grid; split acquisition cash, acquisition effort and review-delivery time; recalculated competitor INR figures using the displayed 92.61 rate; reordered the change log newest first; clarified the competitor sign-up blocker.
+
+The user requested a generic name and an invented starting story. The page uses Arun Rao and explicitly labels both the persona and scenario as illustrative. They are not represented as the actual builder's history or participant evidence. Real interviews, the blind benchmark and authenticated competitor scoring remain pending.
+
+Passed npm run check (including generated root and GitHub Pages subpath checks). Desktop 1440px and mobile 390px browser inspection confirmed nine break-even cells, five interview questions, nine mobile competitor cards, working chapter navigation, no page-level horizontal overflow and no browser errors. The mobile grid scrolls inside its container and displays its scroll hint. Temporary viewport overrides were reset. The grid derives CAC from acquisition cost per completed automated review divided by buy rate, avoiding identical rows when CAC is fixed.

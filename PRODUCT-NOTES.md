@@ -47,3 +47,12 @@ Retired the undefined ₹499 pack. Current public offer: free automated review a
 Build observations moved out of strategy: comparison readability, stale browser assets, and the complete example journey were issues encountered in this implementation. They are not customer-demand evidence. GitHub Pages publishing works; local access needs a running server.
 
 The synthetic audit reproduced a score drop from 44 to 30 when line breaks were removed; detected bullets and writing flags both fell to zero. Unsupported job terminology has no keyword coverage while general structure/writing components still contribute points. These are known limits of the current rules.
+
+
+## Strategy v5 — 9 December 2026
+
+Removed fictional interview quotes. The research section now contains five questions and the answers that would change the plan. Arun Rao and the opening scenario are illustrative, as requested, and labelled beside the byline and story. Neither is participant evidence.
+
+Acquisition assumptions now split ₹600 cash from 340 minutes of effort, valued at ₹3,400. Delivery is another 202.5 minutes, valued at ₹2,025. The same ₹600/hour value applies to both; task descriptions keep the buckets distinct. These allocations are planning inputs pending time logs. The break-even grid uses buy rate against acquisition cost per completed automated review; it derives CAC so the rows express different scenarios. At fixed CAC, changing buy rate alone does not change contribution per buyer.
+
+Real interviews, the blind benchmark and authenticated competitor scoring remain pending. No customer findings or external scores have been invented.
