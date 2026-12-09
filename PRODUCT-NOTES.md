@@ -38,3 +38,12 @@ The old fixed-score reports remain untouched in their older browser-storage key 
 ## Suggestions and revision uploads
 
 The product provides suggestions; it never edits an uploaded PDF or Word file. Users copy examples, replace placeholders with verified details in their original document, and upload a revised resume. Each revision retains the previous resume text and the same job description for comparison, even if the earlier workspace card is later evicted. Scores use only submitted resume text. Previous in-app draft edits do not affect scores. Comparison shows keyword and section changes, numeric outcome counts, and writing flags no longer detected. Processing and storage remain local to the browser; no AI service, payment collection, or account is required.
+
+
+## 9 December 2026 strategy revision
+
+Retired the undefined ₹499 pack. Current public offer: free automated review and a proposed ₹1,499 human review, still closed to bookings. Earlier pricing notes above record historical proposals.
+
+Build observations moved out of strategy: comparison readability, stale browser assets, and the complete example journey were issues encountered in this implementation. They are not customer-demand evidence. GitHub Pages publishing works; local access needs a running server.
+
+The synthetic audit reproduced a score drop from 44 to 30 when line breaks were removed; detected bullets and writing flags both fell to zero. Unsupported job terminology has no keyword coverage while general structure/writing components still contribute points. These are known limits of the current rules.

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {analyze} from '../dist/analysis.js';
+import {SAMPLE_RESUME,SAMPLE_JOB,SAMPLE_REVISED} from '../dist/data.js';
+const cases=[['Vague original',SAMPLE_RESUME,SAMPLE_JOB],['Revised example',SAMPLE_REVISED,SAMPLE_JOB],['Flattened extraction',SAMPLE_RESUME.replaceAll('\n',' '),SAMPLE_JOB],['Unrelated document','Field mapping reference\nbranchCode and payload definitions. Excel upload column mapping.',SAMPLE_JOB],['Unsupported role',SAMPLE_RESUME,'Hiring a ceramic kiln technician for glaze preparation and firing schedules.']];
+const rows=cases.map(([name,resume,job])=>{const a=analyze(resume,job);return {name,score:a.score,keywords:a.matches.filter(x=>x.found).length,terms:a.matches.length,bullets:a.bulletCount,suggestions:a.suggestions.length,coverage:a.coverageAvailable};});
+assert.deepEqual(rows.map(r=>r.score),[44,97,30,0,31]);
+assert.equal(rows[2].bullets,0);
+assert.equal(rows[4].coverage,false);
+await fs.writeFile(new URL('../docs/strategy-benchmark.json',import.meta.url),JSON.stringify({date:'2026-12-09',kind:'Synthetic product behaviour; not a blind preference benchmark',rows},null,2)+'\n');
+console.log(JSON.stringify(rows,null,2));

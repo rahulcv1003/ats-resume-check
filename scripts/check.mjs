@@ -129,9 +129,9 @@ const moduleMap = JSON.parse(versionedHome.match(/<script type="importmap">([\s\
 assert.match(moduleMap.imports["/analysis.js"], /^\/analysis\.js\?v=[a-f0-9]{12}$/);
 
 const strategyHtml = await fs.readFile(new URL("../dist/strategy/index.html", import.meta.url), "utf8");
-assert.equal((strategyHtml.match(/class="strategy-section"/g) || []).length, 11);
+assert.equal((strategyHtml.match(/class="strategy-section"/g) || []).length, 9);
 assert(strategyHtml.includes('name="robots" content="noindex, follow"'));
-for (const id of ["problem","users","research","market","competitors","swot","difference","journey","scope","business","acquisition"]) {
+for (const id of ["problem","users","product","research","competitors","economics","risks","plan","appendix"]) {
   assert(strategyHtml.includes('id="'+id+'"'));
   assert(strategyHtml.includes('href="#'+id+'"'));
 }
@@ -143,6 +143,16 @@ for (const route of ["", "pricing/", "blog/", "strategy/"]) {
 const pitchModule = await import("../dist/strategy.js");
 const pitchHtml = pitchModule.strategy();
 const notes = pitchHtml.match(/<div class="strategy-page[\s\S]*?<\/main>/)[0];
-assert(!/<p[ >]/.test(notes), "Pitch notes should use bullets rather than paragraphs");
-assert.equal((notes.match(/class="pitch-diagram"/g) || []).length, 8);
-assert(notes.includes("₹2,994"));
+assert(notes.includes('Rahul · Product strategy v3'));
+assert(!notes.includes('Supporting notes / assumptions'));
+assert(!notes.includes('Top ↑'));
+assert(notes.includes('₹1,499'));
+assert(notes.includes('44 → 97'));
+
+for (const image of ["preview.jpg", "suggestion.jpg", "comparison.jpg"]) {
+  const stat=await fs.stat(new URL("../dist/assets/strategy/"+image, import.meta.url));
+  assert(stat.size>1000, "Strategy screenshot must exist: "+image);
+}
+const pricingHtml=await fs.readFile(new URL("../dist/pricing/index.html",import.meta.url),"utf8");
+assert(!pricingHtml.includes("₹499"));
+assert(pricingHtml.includes("₹1,499"));

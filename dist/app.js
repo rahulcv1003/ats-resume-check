@@ -10,6 +10,7 @@ import {
   PAGE_META,
 } from "./marketing.js";
 import { strategy } from "./strategy.js";
+import { wireStrategyIndex } from "./strategy-v3.js";
 import { POSTS } from "./market.js";
 import { readReports, saveReport, clearReports, scoreOf } from "./store.js";
 import { analyze, reviewAnalysis, compareReviews } from "./analysis.js";
@@ -145,6 +146,7 @@ function render() {
       : page === "strategy" ? "noindex, follow"
       : "index, follow";
   wireDrop();
+  wireStrategyIndex();
 }
 function rememberDraft() {
   const t = document.querySelector("#review-title"),
@@ -266,13 +268,11 @@ document.addEventListener("click", (e) => {
       go("#/workspace");
       toast("Workspace cleared.");
     } else toast("Could not access browser storage.");
-  } else if (action === "plan-pack" || action === "plan-expert")
+  } else if (action === "plan-expert")
     openModal(
-      action === "plan-pack"
-        ? "A pack for your next move."
-        : "A second pair of eyes.",
-      `<p>${action === "plan-pack" ? "The ₹499 pack is planned for ten role-specific reviews." : "The ₹1,499 expert review is planned as a written review by a human, with one follow-up."}</p><p>This service is not open for purchase yet. No payment details are collected. You can use the free resume check now.</p>`,
-      `<div class="modal-actions">${button("Continue with free check", "plan-free", "primary", "arrow")}</div>`,
+      "A human review, proposed.",
+      '<p>The ₹1,499 service would cover one resume for one role, with written feedback and one follow-up. Reviewer availability and turnaround are still to be established.</p><p>Bookings and payments are closed. You can use the free review now.</p>',
+      '<div class="modal-actions">'+button("Continue with free check", "plan-free", "primary", "arrow")+'</div>',
     );
   else if (action === "plan-free") {
     modal.close();

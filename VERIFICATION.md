@@ -43,3 +43,12 @@ Passed the build and existing checks. Added generated-page checks for eleven sec
 ## Product pitch notes — 5 November 2026
 
 Reworked strategy content into bullets with no paragraph elements inside the page. Browser checks confirmed eleven sections, eight diagrams, seven expandable questions, working chapter jumps, and no page-level overflow at 1440px and 390px. Mobile flowcharts stack vertically. Checked expandable answers and restored the browser viewport. Numerical scenarios are assumptions rather than traction. Funnel, revenue, and capacity arithmetic was reviewed.
+
+
+## Strategy v3 — 9 December 2026
+
+Applied the supplied strategy review to the page: prose-led structure, a single A/M/S legend, named author and current date, three actual product screenshots, official competitor prices and feature matrix, positioning map, channel economics at ₹1,499, historical workforce anchor with assumed filters, ranked risks and 12-week gates. Removed the undefined ₹499 pack from the pricing page and modal. Removed the legacy strategy modules to avoid conflicting maintained copies.
+
+Reproduced five synthetic cases with `npm run strategy:benchmark`; JSON is stored in docs/strategy-benchmark.json. This is product behaviour, not a blind user or competitor benchmark. Interviews, quotes and external hands-on comparisons remain pending.
+
+Browser inspection at 1440px and 390px confirmed visible prose, nine sections, no strategy accordions, loaded screenshot assets, no page overflow, keyboard-focusable table containers with scroll cues, matching navigation labels, and active section highlighting. The pricing page has two offers and its human-review modal keeps bookings closed. Build and root/subpath checks passed.

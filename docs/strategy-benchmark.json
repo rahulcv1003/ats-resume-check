@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09",
+  "kind": "Synthetic product behaviour; not a blind preference benchmark",
+  "rows": [
+    {
+      "name": "Vague original",
+      "score": 44,
+      "keywords": 4,
+      "terms": 12,
+      "bullets": 5,
+      "suggestions": 2,
+      "coverage": true
+    },
+    {
+      "name": "Revised example",
+      "score": 97,
+      "keywords": 11,
+      "terms": 12,
+      "bullets": 5,
+      "suggestions": 0,
+      "coverage": true
+    },
+    {
+      "name": "Flattened extraction",
+      "score": 30,
+      "keywords": 4,
+      "terms": 12,
+      "bullets": 0,
+      "suggestions": 0,
+      "coverage": true
+    },
+    {
+      "name": "Unrelated document",
+      "score": 0,
+      "keywords": 0,
+      "terms": 12,
+      "bullets": 0,
+      "suggestions": 0,
+      "coverage": true
+    },
+    {
+      "name": "Unsupported role",
+      "score": 31,
+      "keywords": 0,
+      "terms": 0,
+      "bullets": 5,
+      "suggestions": 2,
+      "coverage": false
+    }
+  ]
+}

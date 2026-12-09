@@ -16,22 +16,6 @@ export const PLANS = [
     available: true,
   },
   {
-    name: "Job search pack",
-    price: "₹499",
-    period: "One payment. No subscription.",
-    description: "A focused pack for your next round of applications.",
-    features: [
-      "10 role-specific reviews",
-      "Keep versions for different applications",
-      "Track edits across your shortlist",
-      "Download a report for each role",
-    ],
-    cta: "See pack details",
-    action: "plan-pack",
-    badge: "Coming soon",
-    available: false,
-  },
-  {
     name: "Expert review",
     price: "₹1,499",
     period: "One resume. One personal review.",
@@ -44,7 +28,7 @@ export const PLANS = [
     ],
     cta: "See review details",
     action: "plan-expert",
-    badge: "Coming soon",
+    badge: "Proposed",
     available: false,
   },
 ];

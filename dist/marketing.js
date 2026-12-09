@@ -35,7 +35,7 @@ export function home() {
 }
 export function pricing() {
   return shell(
-    `<section class="container editorial-heading"><span class="eyebrow">PRICING</span><h1>For your job search.<br><span>Not another subscription.</span></h1><p>Start with a free resume check. Paid packs are planned for when you need a little more.</p></section><section class="container"><div class="plan-grid">${planCards()}</div><p class="pricing-note">Prices in Indian rupees. Paid services are not available for purchase yet. No payment details are collected.</p></section><section class="container pricing-faq"><div><span class="eyebrow">A FEW THINGS TO KNOW</span><h2>Simple from the start.</h2></div><div><details open><summary>What can I use for free? ${icon("plus")}</summary><p>Compare resume text with a job description, review keyword and structure checks, copy suggestions, edit your original document, upload a revision, and download your report. The current local workspace has no usage cap.</p></details><details><summary>Why a one-time pack? ${icon("plus")}</summary><p>A job search has a beginning and an end. The planned pack is designed around a set of applications, with no recurring charge.</p></details><details><summary>Does a higher score guarantee an interview? ${icon("plus")}</summary><p>No. The score summarises keyword overlap and basic writing checks. It does not reproduce an employer’s ATS, judge your suitability, or predict a hiring decision.</p></details><details><summary>Will I be charged today? ${icon("plus")}</summary><p>No. Only the free resume check is available. The paid plans describe the intended offering; checkout is not open.</p></details></div></section><section class="container closing-cta"><div><h2>Start with the role you want.</h2><p>Your first step is free.</p></div><a class="button primary" href="/#/new">Check my resume ${icon("arrow")}</a></section>`,
+    `<section class="container editorial-heading"><span class="eyebrow">PRICING</span><h1>For your job search.<br><span>Not another subscription.</span></h1><p>Start with a free resume check. A human review is proposed for applications that need deeper judgment.</p></section><section class="container"><div class="plan-grid">${planCards()}</div><p class="pricing-note">Prices in Indian rupees. Paid services are not available for purchase yet. No payment details are collected.</p></section><section class="container pricing-faq"><div><span class="eyebrow">A FEW THINGS TO KNOW</span><h2>Simple from the start.</h2></div><div><details open><summary>What can I use for free? ${icon("plus")}</summary><p>Compare resume text with a job description, review keyword and structure checks, copy suggestions, edit your original document, upload a revision, and download your report. The current local workspace has no usage cap.</p></details><details><summary>Why a one-time review? ${icon("plus")}</summary><p>A job search has a beginning and an end. The proposed human service would review one resume for one role, with one follow-up.</p></details><details><summary>Does a higher score guarantee an interview? ${icon("plus")}</summary><p>No. The score summarises keyword overlap and basic writing checks. It does not reproduce an employer’s ATS, judge your suitability, or predict a hiring decision.</p></details><details><summary>Will I be charged today? ${icon("plus")}</summary><p>No. Only the free resume check is available. The paid plans describe the intended offering; checkout is not open.</p></details></div></section><section class="container closing-cta"><div><h2>Start with the role you want.</h2><p>Your first step is free.</p></div><a class="button primary" href="/#/new">Check my resume ${icon("arrow")}</a></section>`,
     "pricing",
   );
 }
@@ -46,7 +46,7 @@ export function blog() {
   );
 }
 export const PAGE_META = {
-  strategy: { title: "Product Strategy | ATS Resume Check", description: "Working case study: the problem, target users, competitor research, SWOT, differentiation, MVP scope, pricing, and acquisition decisions behind ATS Resume Check." },
+  strategy: { title: "Product Strategy | ATS Resume Check", description: "Product strategy v3: the working prototype, synthetic checks, alternatives, human-review economics, ranked risks and a 12-week validation plan." },
   home: {
     title: BRAND.homeTitle,
     description:
@@ -55,7 +55,7 @@ export const PAGE_META = {
   pricing: {
     title: "Pricing in INR — ATS Resume Check",
     description:
-      "Start with a free resume check. Explore planned one-time job search packs and expert resume reviews for Indian tech professionals.",
+      "Use the free automated resume review. A one-time human review is proposed for Indian tech professionals; bookings are closed.",
   },
   blog: {
     title: "The Career Notebook — ATS Resume Check",
