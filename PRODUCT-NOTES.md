@@ -51,7 +51,7 @@ The synthetic audit reproduced a score drop from 44 to 30 when line breaks were 
 
 ## Strategy v5 — 9 December 2026
 
-Removed fictional interview quotes. The research section now contains five questions and the answers that would change the plan. Arun Rao and the opening scenario are illustrative, as requested, and labelled beside the byline and story. Neither is participant evidence.
+The research section has five questions and the answers that would change the plan. Arun Rao and the opening scenario are illustrative and labelled so on the page. Neither is participant evidence.
 
 Acquisition assumptions now split ₹600 cash from 340 minutes of effort, valued at ₹3,400. Delivery is another 202.5 minutes, valued at ₹2,025. The same ₹600/hour value applies to both; task descriptions keep the buckets distinct. These allocations are planning inputs pending time logs. The break-even grid uses buy rate against acquisition cost per completed automated review; it derives CAC so the rows express different scenarios. At fixed CAC, changing buy rate alone does not change contribution per buyer.
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { analyze, containsTerm, reviewAnalysis, compareReviews } from "../dist/analysis.js";
+import { analyze, containsTerm, reviewAnalysis, compareReviews, readBullets, hasMeasure } from "../dist/analysis.js";
 import { SAMPLE_RESUME, SAMPLE_JOB, SAMPLE_REVISED } from "../dist/data.js";
 import { esc } from "../dist/ui.js";
 import { BRAND } from "../dist/brand.js";
@@ -11,6 +11,28 @@ assert(containsTerm("React developer using NodeJS", "Node.js"));
 assert(!containsTerm("Javascript is different from Java", "C++"));
 assert(!containsTerm("JavaScript developer", "Java"));
 assert(!containsTerm("NoSQL database", "SQL"));
+assert(containsTerm("Wrote product requirements documents", "PRD"));
+assert(containsTerm("Owned backlog prioritization", "prioritisation"));
+assert(containsTerm("Ran user acceptance testing", "UAT"));
+// Wrapped PDF bullets are joined; job lines, headings and dates are not swallowed.
+assert.deepEqual(
+  readBullets([
+    "• Automated target setting for approximately 700 Sales and Marketing employees and 30 managers by integrating data,",
+    "eliminating 4–5 hours of manual work per",
+    "cycle.",
+    "Example Services Pvt. Ltd. Hyderabad, India",
+    "Product Analyst Aug 2025 – Jun 2026",
+    "- Built a dashboard",
+    "SKILLS",
+    "SQL, Figma",
+  ]),
+  [
+    "• Automated target setting for approximately 700 Sales and Marketing employees and 30 managers by integrating data, eliminating 4–5 hours of manual work per cycle.",
+    "- Built a dashboard",
+  ],
+);
+for (const yes of ["cut turnaround to 3–4 minutes", "for 400+ loan applications per month", "saved ₹2 lakh", "grew 2.5x", "for 300 projects per month", "approximately 2,000 cases", "by 25 percent"]) assert(hasMeasure(yes), yes);
+for (const no of ["Launched in 2024 for customers", "Aug 2025 – Jun 2026", "Migrated to v1.0.81", "used Python 3 and SQL", "a four-member team", "two-week sprints", "ISO 27001 audit", "used Python 3 and SQL for customers"]) assert(!hasMeasure(no), no);
 const original = analyze(SAMPLE_RESUME, SAMPLE_JOB);
 assert.equal(
   original.score,
